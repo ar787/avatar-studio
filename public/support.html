@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MyProfileAvatar support</title>
+    <meta
+      name="description"
+      content="Help and contact for the MyProfileAvatar app for iPhone and iPad."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#ffffff, #181e1f);
+        --panel: light-dark(#f3efff, #242032);
+        --ink: light-dark(#1b1d1f, #f2f2f4);
+        --accent: light-dark(#5635b2, #b39dff);
+      }
+      :root[data-theme='light'] {
+        color-scheme: light;
+      }
+      :root[data-theme='dark'] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          17px/1.6 -apple-system,
+          BlinkMacSystemFont,
+          'Segoe UI',
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+        overflow-wrap: anywhere;
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 48px 20px 72px;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(32px, 7vw, 44px);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        overflow-wrap: normal;
+      }
+      h2 {
+        margin: 44px 0 8px;
+        font-size: 23px;
+        line-height: 1.25;
+        overflow-wrap: normal;
+      }
+      p {
+        margin: 12px 0;
+      }
+      a {
+        color: var(--accent);
+      }
+      .summary {
+        margin: 28px 0 0;
+        padding: 20px 24px;
+        border-radius: 16px;
+        background: var(--panel);
+      }
+      .summary h2 {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>MyProfileAvatar support</h1>
+      <p>
+        This page is for the MyProfileAvatar app for iPhone and iPad. Eric
+        Hovhannisyan makes the app.
+      </p>
+
+      <section class="summary">
+        <h2>Contact</h2>
+        <p>
+          Write to
+          <a href="mailto:myprofileavatar@gmail.com"
+            >myprofileavatar@gmail.com</a
+          >
+          if you have a question, a problem or an idea. Please tell us your
+          device model and what you did before the problem.
+        </p>
+      </section>
+
+      <h2>An avatar or an artwork was not made</h2>
+      <p>
+        If the app cannot make your picture, you do not lose your credits.
+        Change the description and try again. The app does not make pictures of
+        real people or famous characters.
+      </p>
+
+      <h2>Purchases and refunds</h2>
+      <p>
+        If you bought credits and do not see them, write to us and give the date
+        of the purchase. Apple processes the payments. To ask for a refund, go
+        to
+        <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.
+      </p>
+
+      <h2>Report a picture</h2>
+      <p>
+        Open the picture that you made and tap the flag. We look at each report.
+      </p>
+
+      <h2>Delete your data</h2>
+      <p>
+        Open Settings in the app and tap “Delete my data”. This also deletes
+        your credits, including credits that you bought. You cannot undo this.
+      </p>
+
+      <h2>Privacy</h2>
+      <p>
+        Read the <a href="/privacy">privacy policy</a> to learn how the app uses
+        your data.
+      </p>
+    </main>
+  </body>
+</html>
