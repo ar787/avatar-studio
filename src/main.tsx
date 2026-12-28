@@ -9,6 +9,7 @@ import { store } from '@/store';
 import NotificationList from '@/components/Notification/NotificationList';
 import App from './App';
 
+import '@fontsource-variable/inter/index.css';
 import './index.css';
 
 const queryClient = new QueryClient({

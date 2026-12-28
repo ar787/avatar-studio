@@ -7,9 +7,10 @@ export function useAlbums() {
     data: albums = [],
     isLoading,
     error,
+    refetch,
   } = useQuery({
     queryKey: queryKeys.albums(),
     queryFn: getAlbums,
   });
-  return { albums, isLoading, error };
+  return { albums, isLoading, error, refetch };
 }

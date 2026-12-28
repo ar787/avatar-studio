@@ -66,7 +66,7 @@ export function useFabricCanvas({
     const canvas = new Canvas(canvasElRef.current, {
       width: CANVAS_SIZE,
       height: CANVAS_SIZE,
-      backgroundColor: '#1a1a2e',
+      backgroundColor: '#2c2c2e',
       selection: false,
     });
     fabricRef.current = canvas;

@@ -43,13 +43,13 @@ export default function SignInPage() {
   });
 
   const submitAction = (
-    <Button onClick={submit} loading={loading} size="large">
+    <Button onClick={submit} loading={loading} size="large" fullWidth>
       Sign In
     </Button>
   );
 
   const footer = (
-    <Typography color="#fff">
+    <Typography variant="body2" color="text.secondary" textAlign="center">
       Do not have an account? <Link to="/sign-up">Sign up</Link>
     </Typography>
   );
@@ -57,8 +57,8 @@ export default function SignInPage() {
   return (
     <AuthLayout title="Sign In" submitAction={submitAction} footer={footer}>
       <GoogleSignInButton title="Sign in with Google" />
-      <Divider />
-      <Stack spacing={2}>
+      <Divider sx={{ fontSize: 13, color: 'text.secondary' }}>or</Divider>
+      <Stack spacing={1.5}>
         <TextField
           placeholder="Email Address *"
           type="email"
@@ -79,7 +79,10 @@ export default function SignInPage() {
           slotProps={{
             input: {
               endAdornment: (
-                <IconButton onClick={() => setToggle((p) => !p)}>
+                <IconButton
+                  aria-label={toggle ? 'Hide password' : 'Show password'}
+                  onClick={() => setToggle((prev) => !prev)}
+                >
                   {toggle ? (
                     <VisibilityOffOutlinedIcon />
                   ) : (

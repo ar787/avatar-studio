@@ -1,6 +1,6 @@
 import type {
   AdjustState,
-  AvatarStyle,
+  AvatarDescription,
   AvatarType,
   GeneratedAvatarType,
   PresetType,
@@ -78,7 +78,20 @@ export const getGeneratedAvatars = async () => {
   return result.data as GeneratedAvatarType[];
 };
 
-export const generateAvatar = async (prompt: string, style: AvatarStyle) => {
+/** The backend refused the description, for example because of a real person. */
+export class ContentPolicyError extends Error {}
+
+export type GenerateAvatarResponse = {
+  data: {
+    generatedAvatarUrls: string[];
+    remainingCredits: number;
+  };
+};
+
+export const generateAvatar = async ({
+  prompt,
+  style,
+}: AvatarDescription): Promise<GenerateAvatarResponse> => {
   const token = await tokenManager.getToken();
   const response = await fetch('/api/v1/avatars', {
     method: 'POST',
@@ -91,6 +104,9 @@ export const generateAvatar = async (prompt: string, style: AvatarStyle) => {
 
   if (!response.ok) {
     const error = await response.json();
+    if (error.status === 'ContentPolicyError') {
+      throw new ContentPolicyError(error.message);
+    }
     throw new Error(error.message);
   }
 

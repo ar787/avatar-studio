@@ -1,21 +1,17 @@
 import { useRef, useEffect } from 'react';
-import DialogTitle from '@mui/material/DialogTitle';
 import DialogContent from '@mui/material/DialogContent';
 import DialogActions from '@mui/material/DialogActions';
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import Stack from '@mui/material/Stack';
-import CropIcon from '@mui/icons-material/Crop';
-import TuneIcon from '@mui/icons-material/Tune';
-import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import RestartAltIcon from '@mui/icons-material/RestartAlt';
-import DiamondSharpIcon from '@mui/icons-material/DiamondSharp';
-import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
 
+import CreditsBadge from '@/components/CreditsBadge';
+import DialogHeader from '@/components/DialogHeader';
 import Button from '@ui/components/Button';
+import GlassIconButton from '@ui/components/GlassIconButton';
 import { Dialog } from '@/ui/components';
 import { useSaveEditedAvatar } from '@/hooks/queries/avatars';
 import { useAppSelector } from '@/store/hooks';
@@ -109,46 +105,33 @@ export function AvatarEditorDialog({
         handleOnClose();
       }}
     >
-      <DialogTitle sx={{ pb: 1 }}>
-        <Box
-          sx={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-          }}
-        >
-          <Typography variant="h6" fontWeight={600}>
-            Edit Avatar
-          </Typography>
+      <DialogHeader
+        title="Edit avatar"
+        actions={
           <Tooltip title="Reset all changes">
-            <IconButton size="small" onClick={handleReset} color="inherit">
+            <GlassIconButton
+              size="small"
+              aria-label="Reset all changes"
+              onClick={handleReset}
+            >
               <RestartAltIcon fontSize="small" />
-            </IconButton>
+            </GlassIconButton>
           </Tooltip>
-        </Box>
-        <Tabs value={state.activeTab} onChange={handleTabChange} sx={{ mt: 1 }}>
-          <Tab
-            value="adjust"
-            label="Adjust"
-            icon={<TuneIcon fontSize="small" />}
-            iconPosition="start"
-          />
-          <Tab
-            value="presets"
-            label="Presets"
-            icon={<AutoAwesomeIcon fontSize="small" />}
-            iconPosition="start"
-          />
-          <Tab
-            value="crop"
-            label="Crop"
-            icon={<CropIcon fontSize="small" />}
-            iconPosition="start"
-          />
-        </Tabs>
-      </DialogTitle>
+        }
+        onClose={onClose}
+      />
 
-      <DialogContent sx={{ pt: 2, pb: 1 }}>
+      <DialogContent>
+        <Tabs
+          value={state.activeTab}
+          onChange={handleTabChange}
+          variant="fullWidth"
+          sx={{ mb: 2.5 }}
+        >
+          <Tab value="adjust" label="Adjust" />
+          <Tab value="presets" label="Presets" />
+          <Tab value="crop" label="Crop" />
+        </Tabs>
         <Box
           sx={{
             display: 'flex',
@@ -167,7 +150,7 @@ export function AvatarEditorDialog({
             cropMode={state.activeTab === 'crop'}
           />
 
-          <Box sx={{ mt: 3, flexGrow: 1 }}>
+          <Box sx={{ flexGrow: 1 }}>
             <Box>
               {state.activeTab === 'adjust' && (
                 <AvatarEditorControls
@@ -200,36 +183,15 @@ export function AvatarEditorDialog({
         </Box>
       </DialogContent>
 
-      <DialogActions sx={{ px: 3, pb: 2, gap: 1 }}>
-        <Stack
-          direction="row"
-          alignItems="center"
-          spacing="2px"
-          border="1px solid rgba(22, 216, 102, 0.10)"
-          bgcolor="rgba(22, 216, 102, 0.05)"
-          color="rgba(63, 221, 120, 1)"
-          px="12px"
-          py="8px"
-          borderRadius="8px"
-          sx={{ mr: 'auto' }}
-        >
-          <DiamondSharpIcon fontSize="small" />
-          <Typography variant="body2">{credits}</Typography>
-        </Stack>
+      <DialogActions>
+        <Box sx={{ mr: 'auto' }}>
+          <CreditsBadge credits={credits} />
+        </Box>
         <Button variant="text" onClick={onClose} disabled={isPending}>
           Cancel
         </Button>
-        <Button
-          onClick={handleSave}
-          loading={isPending}
-          startIcon={
-            <DiamondSharpIcon
-              fontSize="small"
-              sx={{ color: 'rgba(63, 221, 120, 1)' }}
-            />
-          }
-        >
-          Save · 1
+        <Button onClick={handleSave} loading={isPending}>
+          Save · 1 credit
         </Button>
       </DialogActions>
     </Dialog>

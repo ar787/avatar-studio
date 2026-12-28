@@ -38,6 +38,7 @@ export function AvatarEditorBadges({ adjustments, preset }: Readonly<Props>) {
         bottom: 0,
         left: 0,
         right: 0,
+        pointerEvents: 'none',
         p: 1,
         display: 'flex',
         flexWrap: 'wrap',
@@ -51,11 +52,12 @@ export function AvatarEditorBadges({ adjustments, preset }: Readonly<Props>) {
           label={preset}
           size="small"
           sx={{
-            bgcolor: 'rgba(22, 216, 102, 0.15)',
-            color: 'rgba(63, 221, 120, 1)',
-            border: '1px solid rgba(22, 216, 102, 0.3)',
-            fontSize: 10,
-            height: 20,
+            bgcolor: 'primary.main',
+            color: '#fff',
+            fontSize: 11,
+            height: 22,
+            textTransform: 'capitalize',
+            '& .MuiChip-label': { px: 1 },
           }}
         />
       )}
@@ -64,13 +66,13 @@ export function AvatarEditorBadges({ adjustments, preset }: Readonly<Props>) {
           key={key}
           variant="caption"
           sx={{
-            bgcolor: 'rgba(0,0,0,0.55)',
+            bgcolor: 'rgba(0,0,0,0.7)',
             color: '#fff',
-            borderRadius: '4px',
-            px: 0.75,
-            py: 0.25,
-            fontSize: 10,
-            lineHeight: '20px',
+            borderRadius: 999,
+            px: 1,
+            fontSize: 11,
+            fontWeight: 600,
+            lineHeight: '22px',
           }}
         >
           {ADJUSTMENT_LABELS[key]} {formatValue(value)}
