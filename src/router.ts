@@ -1,10 +1,12 @@
 import { createRouter } from '@tanstack/react-router';
+import ErrorPage from '@/pages/ErrorPage';
 import { routeTree } from './routeTree.gen';
 
 const router = createRouter({
   routeTree,
   defaultPreload: 'intent',
   scrollRestoration: true,
+  defaultErrorComponent: ErrorPage,
   context: {
     auth: undefined!,
     notification: undefined!,
