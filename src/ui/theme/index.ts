@@ -1,6 +1,5 @@
 import { alpha, createTheme } from '@mui/material/styles';
 
-// The colors of the iOS app in dark mode, so that both products look the same.
 const colors = {
   indigo: '#6d7cff',
   accentSoft: '#a5a4ff',
@@ -18,8 +17,6 @@ const colors = {
   red: '#ff453a',
 };
 
-// Apple devices use their own system font, as the app does. Other devices load
-// Inter, which has almost the same letter shapes.
 const fontFamily = [
   '-apple-system',
   'BlinkMacSystemFont',
@@ -162,7 +159,6 @@ export const theme = createTheme({
         },
       },
     },
-    // Tabs look like a segmented control.
     MuiTabs: {
       styleOverrides: {
         root: {

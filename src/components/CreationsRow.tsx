@@ -13,7 +13,6 @@ type CreationsRowProps = {
   avatars: GeneratedAvatarType[];
 };
 
-/** The avatars that the user made, in one row that scrolls. */
 export default function CreationsRow({ avatars }: Readonly<CreationsRowProps>) {
   const [avatar, setAvatar] = useState(avatars[0]);
   const [open, setOpen] = useState(false);
@@ -27,7 +26,6 @@ export default function CreationsRow({ avatars }: Readonly<CreationsRowProps>) {
         sx={{
           display: 'flex',
           gap: 1.25,
-          // The row goes to the edge of the screen on a phone.
           mx: { xs: -2, sm: 0 },
           px: { xs: 2, sm: 0 },
           overflowX: 'auto',

@@ -9,7 +9,6 @@ type EmptyStateProps = {
   action?: ReactNode;
 };
 
-/** Fills a page or a section that has nothing to show, or that failed. */
 export default function EmptyState({
   icon,
   title,

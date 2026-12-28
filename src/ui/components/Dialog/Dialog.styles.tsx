@@ -10,7 +10,6 @@ export const StyledDialog = styled(MuiDialog)<DialogProps>(({ theme }) => ({
     border: `1px solid ${theme.palette.surface.border}`,
     borderRadius: 24,
   },
-  // On a phone, a dialog is a sheet at the bottom of the screen, as in the app.
   [theme.breakpoints.down('sm')]: {
     '& .MuiDialog-container': { alignItems: 'flex-end' },
     '& .MuiDialog-paper': {

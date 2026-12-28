@@ -33,12 +33,10 @@ export default function AvatarCreation() {
   const showsSession = avatars.length > 1;
 
   const handleGenerate = (description: AvatarDescription) => {
-    // The new avatar replaces the one that the user selected.
     setSelectedUrl(undefined);
     onGenerate(description);
   };
 
-  // On a phone, the panel is below the form and can be out of view.
   useEffect(() => {
     if (!isGenerating) return;
     panelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });

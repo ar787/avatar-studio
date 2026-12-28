@@ -42,7 +42,6 @@ export default function NotificationItem({
       onClose={handleClose}
       anchorOrigin={anchorOrigin}
       slotProps={slotProps}
-      // On a computer, the message is below the tabs of the header.
       sx={{ top: { md: 72 } }}
     >
       <Alert

@@ -5,7 +5,6 @@ type AvatarGridProps = {
   children: ReactNode;
 };
 
-/** The grid for the avatars that the user made. */
 export default function AvatarGrid({ children }: Readonly<AvatarGridProps>) {
   return (
     <Box

@@ -7,7 +7,6 @@ export type ChipProps = {
   onClick: () => void;
 };
 
-/** One choice in a row of choices, such as a style or a preset. */
 export const Chip = ({
   label,
   selected,

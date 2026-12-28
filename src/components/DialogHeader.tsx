@@ -6,7 +6,6 @@ import GlassIconButton from '@ui/components/GlassIconButton';
 
 type DialogHeaderProps = {
   title: string;
-  /** Buttons between the title and the close button. */
   actions?: ReactNode;
   onClose: () => void;
 };

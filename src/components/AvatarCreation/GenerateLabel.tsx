@@ -4,7 +4,6 @@ type GenerateLabelProps = {
   text: string;
 };
 
-/** The text of a button that uses one credit. */
 export default function GenerateLabel({ text }: Readonly<GenerateLabelProps>) {
   return (
     <span>

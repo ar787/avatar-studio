@@ -12,7 +12,6 @@ type DescriptionFieldProps = {
   onChange: (value: string) => void;
 };
 
-/** The text field for the description, with a counter and the warning. */
 export default function DescriptionField({
   value,
   maxLength,
@@ -34,7 +33,6 @@ export default function DescriptionField({
           minRows={3}
           maxRows={8}
           slotProps={{ htmlInput: { 'aria-label': 'Describe your avatar' } }}
-          // The free space at the bottom is for the counter.
           sx={{ '& .MuiInputBase-multiline': { pb: '30px' } }}
         />
         <Typography

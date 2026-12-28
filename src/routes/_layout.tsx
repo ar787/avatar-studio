@@ -19,7 +19,6 @@ function RouteComponent() {
           mx: 'auto',
           px: { xs: 2, sm: 3 },
           pt: { xs: 1.5, md: 4 },
-          // On a phone, the last row must stay above the tab bar.
           pb: { xs: 'calc(104px + env(safe-area-inset-bottom))', md: 8 },
         }}
       >

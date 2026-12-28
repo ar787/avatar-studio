@@ -8,7 +8,6 @@ import GlassIconButton from '@ui/components/GlassIconButton';
 
 type PageHeaderProps = {
   title: string;
-  /** For a page that is not one of the main tabs. */
   showsBack?: boolean;
   action?: ReactNode;
 };

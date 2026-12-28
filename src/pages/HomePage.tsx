@@ -60,7 +60,6 @@ function Explore() {
       <Box
         sx={{
           display: 'grid',
-          // The number of avatars divides by 3 and by 6, so the last row is full.
           gridTemplateColumns: {
             xs: 'repeat(3, minmax(0, 1fr))',
             md: 'repeat(6, minmax(0, 1fr))',

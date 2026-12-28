@@ -25,12 +25,10 @@ type AvatarTileProps = {
   albumId?: string;
   adjustments?: AdjustState;
   preset?: PresetType | null;
-  /** The last button of the tile, after Download and Edit. */
   extraAction: ReactNode;
   onDownload: () => Promise<Blob>;
 };
 
-/** A picture that the user made, with its buttons. */
 export default function AvatarTile({
   src,
   name,
@@ -68,8 +66,6 @@ export default function AvatarTile({
           '&:hover .avatar-tile-actions, &:focus-within .avatar-tile-actions': {
             opacity: 1,
           },
-          // A touch screen has no hover. There, a tap opens the picture with
-          // Download and Edit, and the tile shows only the last button.
           '@media (hover: none)': {
             '& .avatar-tile-actions': { opacity: 1 },
             '& .avatar-tile-actions > :not(:last-child)': { display: 'none' },

@@ -1,6 +1,5 @@
 import Box from '@mui/material/Box';
 
-/** Shows that a picture was made by AI. */
 export default function AIBadge() {
   return (
     <Box

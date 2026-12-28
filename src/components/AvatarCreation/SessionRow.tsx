@@ -11,7 +11,6 @@ type SessionRowProps = {
   onSelect: (url: string) => void;
 };
 
-/** The avatars of this session, to compare them. */
 export default function SessionRow({
   avatars,
   selectedUrl,

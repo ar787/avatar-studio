@@ -78,7 +78,6 @@ export const getGeneratedAvatars = async () => {
   return result.data as GeneratedAvatarType[];
 };
 
-/** The backend refused the description, for example because of a real person. */
 export class ContentPolicyError extends Error {}
 
 export type GenerateAvatarResponse = {

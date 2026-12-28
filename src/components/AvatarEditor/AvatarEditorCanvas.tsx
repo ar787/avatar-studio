@@ -42,7 +42,6 @@ export const AvatarEditorCanvas = forwardRef<AvatarEditorCanvasRef, Props>(
           justifyContent: 'center',
           borderRadius: '16px',
           overflow: 'hidden',
-          // Fabric gives the canvas a fixed size. Keep it square on a phone.
           '& .canvas-container': {
             maxWidth: '100%',
             height: 'auto !important',

@@ -1,6 +1,5 @@
 import type { AvatarDescription, AvatarStyle } from '@/types/avatar';
 
-/** The same styles, names and sequence as in the iOS app. */
 export const AVATAR_STYLES: { value: AvatarStyle; label: string }[] = [
   { value: 'oilPainting', label: 'Painted' },
   { value: 'anime', label: 'Anime' },
@@ -13,7 +12,6 @@ export const AVATAR_STYLES: { value: AvatarStyle; label: string }[] = [
 export const styleLabel = (style: AvatarStyle) =>
   AVATAR_STYLES.find(({ value }) => value === style)?.label ?? style;
 
-/** The descriptions for "Surprise me", the same as in the iOS app. */
 export const SURPRISE_IDEAS: AvatarDescription[] = [
   {
     prompt: 'A werewolf in a red coat under a full moon',

@@ -31,7 +31,6 @@ const TabAnchor = styled('a')(({ theme }) => ({
 const TabLink = createLink(TabAnchor);
 
 type NavTabsProps = {
-  /** `top` is for the header, `bottom` is the floating bar on a phone. */
   placement: 'top' | 'bottom';
 };
 

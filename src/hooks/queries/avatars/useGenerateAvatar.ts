@@ -18,8 +18,6 @@ export function useGenerateAvatar() {
 
   const { mutateAsync: generate } = useMutation({
     mutationKey: mutationKeys.generateAvatar(),
-    // The avatars of this session stay available when the user opens another
-    // page and comes back.
     gcTime: Infinity,
     mutationFn: generateAvatar,
     onSuccess: ({ data }) => {
@@ -30,7 +28,6 @@ export function useGenerateAvatar() {
   return { generate };
 }
 
-/** The description of the avatar that the backend makes now, if there is one. */
 export function usePendingAvatar(): AvatarDescription | undefined {
   return useMutationState({
     filters: { mutationKey: mutationKeys.generateAvatar(), status: 'pending' },
@@ -40,7 +37,6 @@ export function usePendingAvatar(): AvatarDescription | undefined {
 
 export type SessionAvatar = AvatarDescription & { url: string };
 
-/** The avatars that the user made since the page was loaded. */
 export function useSessionAvatars(): SessionAvatar[] {
   return useMutationState({
     filters: { mutationKey: mutationKeys.generateAvatar(), status: 'success' },

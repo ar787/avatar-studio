@@ -5,7 +5,6 @@ import MuiIconButton, {
 
 export type GlassIconButtonProps = MuiIconButtonProps;
 
-/** A round button for the bars and the corners of a dialog or a picture. */
 export const GlassIconButton = styled(MuiIconButton)(({ theme }) => ({
   color: theme.palette.text.primary,
   backgroundColor: theme.palette.surface.floating,

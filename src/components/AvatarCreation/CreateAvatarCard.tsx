@@ -12,7 +12,6 @@ import DescriptionField from './DescriptionField';
 import GenerateLabel from './GenerateLabel';
 import { AVATAR_STYLES, SURPRISE_IDEAS } from './styles';
 
-// The limits of the backend.
 const PROMPT_MIN_LENGTH = 3;
 const PROMPT_MAX_LENGTH = 500;
 
@@ -40,7 +39,6 @@ export default function CreateAvatarCard({
   const { length } = prompt.trim();
   const isValid = length >= PROMPT_MIN_LENGTH && length <= PROMPT_MAX_LENGTH;
   const canGenerate = isValid && !isGenerating && !isOutOfCredits;
-  // The button takes a guest to the sign-in page, so it needs no description.
   const isEnabled = isGuest || canGenerate;
 
   const handlePromptChange = (value: string) => {

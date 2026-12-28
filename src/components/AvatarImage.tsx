@@ -8,7 +8,6 @@ type AvatarImageProps = {
   sx?: SxProps<Theme>;
 };
 
-/** A square picture. It is gray until the picture is loaded. */
 export default function AvatarImage({
   src,
   alt,

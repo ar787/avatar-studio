@@ -2,7 +2,6 @@ import MuiTextField from '@mui/material/TextField';
 import { styled } from '@mui/material/styles';
 
 export const StyledTextField = styled(MuiTextField)(({ theme }) => ({
-  // The label is above the field, not in its border.
   '& .MuiInputLabel-root': {
     position: 'static',
     transform: 'none',

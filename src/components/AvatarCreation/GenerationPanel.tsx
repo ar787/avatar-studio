@@ -25,7 +25,6 @@ type GenerationPanelProps = {
   onTryAgain: (description: AvatarDescription) => void;
 };
 
-/** Shows the avatar that is in progress, or a finished one. */
 export default function GenerationPanel({
   pending,
   avatar,
