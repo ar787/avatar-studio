@@ -46,6 +46,7 @@ export type GeneratedAvatarType = {
   url: string;
   name: string;
   prompt: string;
+  style?: AvatarStyle;
   extension: 'png';
   createdAt: Date;
   adjustments?: AdjustState;

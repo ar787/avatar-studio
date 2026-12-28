@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from '@tanstack/react-router';
+import { useNavigate, useSearch } from '@tanstack/react-router';
 
 import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
@@ -19,6 +19,7 @@ import { useAuth } from '@/hooks/useAuth';
 export default function SignUpPage() {
   const [toggle, setToggle] = useState(false);
   const navigate = useNavigate();
+  const { redirect } = useSearch({ from: '/sign-up' });
   const notify = useNotification();
   const { signUp } = useAuth();
   const { values, errors, loading, submit, setField } = useAuthForm({
@@ -39,7 +40,7 @@ export default function SignUpPage() {
     }),
     authAction: signUp,
     onSuccess: () => {
-      navigate({ to: '/' });
+      navigate({ href: redirect ?? '/' });
     },
     onUnexpectedError: () =>
       notify.error('Something went wrong. Please try again later.'),
@@ -53,13 +54,16 @@ export default function SignUpPage() {
 
   const footer = (
     <Typography variant="body2" color="text.secondary" textAlign="center">
-      Already have an account? <Link to="/sign-in">Sign in</Link>
+      Already have an account?{' '}
+      <Link to="/sign-in" search={{ redirect }}>
+        Sign in
+      </Link>
     </Typography>
   );
 
   return (
     <AuthLayout title="Sign Up" submitAction={submitAction} footer={footer}>
-      <GoogleSignInButton title="Continue with Google" />
+      <GoogleSignInButton title="Continue with Google" redirect={redirect} />
       <Divider sx={{ fontSize: 13, color: 'text.secondary' }}>or</Divider>
       <Stack spacing={1.5}>
         <TextField

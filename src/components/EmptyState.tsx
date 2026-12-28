@@ -26,7 +26,11 @@ export default function EmptyState({
       <Typography variant="subtitle1" component="p">
         {title}
       </Typography>
-      <Typography variant="body2" color="text.secondary">
+      <Typography
+        variant="body2"
+        color="text.secondary"
+        sx={{ maxWidth: 480, textWrap: 'balance' }}
+      >
         {description}
       </Typography>
       {action && <div style={{ paddingTop: 12 }}>{action}</div>}
