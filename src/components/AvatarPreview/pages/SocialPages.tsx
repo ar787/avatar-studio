@@ -87,7 +87,10 @@ export function SocialFeedPage() {
     <ExamplePage sx={socialPage}>
       <Row sx={{ flexShrink: 0, gap: '14px', pt: '14px', pl: 1.5 }}>
         {stories.map((person) => (
-          <Column key={person} sx={{ alignItems: 'center', gap: '6px' }}>
+          <Column
+            key={person}
+            sx={{ flexShrink: 0, alignItems: 'center', gap: '6px' }}
+          >
             <StoryRing gap={4} lineWidth={3}>
               <ExampleAvatar person={person} side={78} />
             </StoryRing>

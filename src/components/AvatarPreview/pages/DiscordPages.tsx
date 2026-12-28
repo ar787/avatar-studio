@@ -51,12 +51,13 @@ export function DiscordProfilePage() {
           alt=""
           draggable={false}
           sx={{
-            display: 'block',
-            width: '100%',
-            height: '100%',
+            position: 'absolute',
+            top: -100,
+            left: -100,
+            width: 'calc(100% + 200px)',
+            height: 'calc(100% + 200px)',
             objectFit: 'cover',
             filter: 'blur(40px)',
-            transform: 'scale(1.6)',
           }}
         />
         <Row

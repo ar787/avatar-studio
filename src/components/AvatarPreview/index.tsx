@@ -118,7 +118,9 @@ export default function AvatarPreview({
           sx={{
             display: 'grid',
             placeItems: 'center',
-            minHeight: { md: 540 },
+            minHeight: { md: 532 },
+            boxSizing: 'border-box',
+            p: { md: 1.5 },
             borderRadius: '16px',
             backgroundColor: { md: 'background.default' },
           }}
@@ -153,7 +155,7 @@ export default function AvatarPreview({
           variant="caption"
           component="p"
           color="text.secondary"
-          sx={{ mt: 1, textAlign: 'center' }}
+          sx={{ mt: 1, textAlign: 'center', textWrap: 'balance' }}
         >
           {page?.device.note ?? 'The full picture, nothing cropped.'}
         </Typography>
