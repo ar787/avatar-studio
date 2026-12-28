@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
@@ -6,6 +7,7 @@ import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 
 import AIBadge from '@/components/AIBadge';
 import AvatarImage from '@/components/AvatarImage';
+import AvatarView from '@/components/AvatarView';
 import Button from '@ui/components/Button';
 import { useFileDownload } from '@hooks/useFileDownload';
 import { useNotification } from '@hooks/useNotification';
@@ -102,14 +104,16 @@ function FinishedAvatar({
   isOutOfCredits,
   onTryAgain,
 }: Readonly<FinishedAvatarProps>) {
+  const [previewOpen, setPreviewOpen] = useState(false);
   const notify = useNotification();
   const { generatedAvatars } = useGeneratedAvatars();
   const libraryName = generatedAvatars.find(
     ({ url }) => url === avatar.url,
   )?.name;
+  const downloadAvatar = () => downloadAvatarFromLibrary(libraryName ?? '');
 
   const { handleDownload, loading } = useFileDownload({
-    onDownload: () => downloadAvatarFromLibrary(libraryName ?? ''),
+    onDownload: downloadAvatar,
     onSuccess: () => {},
     onError: () => {
       notify.error('Download failed. Please try again later.');
@@ -139,12 +143,31 @@ function FinishedAvatar({
           size="large"
           variant="outlined"
           fullWidth
+          disabled={!libraryName}
+          onClick={() => setPreviewOpen(true)}
+        >
+          Preview
+        </Button>
+        <Button
+          size="large"
+          variant="outlined"
+          fullWidth
           disabled={isOutOfCredits}
           onClick={onTryAgain}
         >
           <GenerateLabel text="Try again" />
         </Button>
       </Stack>
+      <AvatarView
+        open={previewOpen}
+        title="Your avatar"
+        imageUrl={avatar.url}
+        name={libraryName ?? ''}
+        prompt={avatar.prompt}
+        isGenerated
+        onClose={() => setPreviewOpen(false)}
+        onDownload={downloadAvatar}
+      />
     </Stack>
   );
 }

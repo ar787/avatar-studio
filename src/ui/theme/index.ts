@@ -204,6 +204,7 @@ export const theme = createTheme({
       styleOverrides: {
         root: { fontSize: 15, fontWeight: 600, height: 36, borderRadius: 999 },
         label: { paddingLeft: 16, paddingRight: 16 },
+        filled: { border: '1px solid transparent' },
         outlined: {
           backgroundColor: colors.fill,
           borderColor: colors.separator,

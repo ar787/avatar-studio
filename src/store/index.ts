@@ -7,6 +7,7 @@ import {
 import authReducer from './auth/authSlice';
 import userReducer from './user/userSlice';
 import notificationReducer from './notification/notificationSlice';
+import avatarPreviewReducer from './avatarPreview/avatarPreviewSlice';
 import { listenerMiddleware } from './listenerMiddleware';
 
 export const store = configureStore({
@@ -14,6 +15,7 @@ export const store = configureStore({
     auth: authReducer,
     user: userReducer,
     notification: notificationReducer,
+    avatarPreview: avatarPreviewReducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().prepend(listenerMiddleware.middleware),
