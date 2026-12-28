@@ -1,11 +1,17 @@
 import type { Timestamp } from 'firebase/firestore';
 
 export type AvatarStyle =
-  | 'anime'
-  | 'simpsons'
-  | 'soviet'
   | 'oilPainting'
-  | 'none';
+  | 'anime'
+  | 'toon'
+  | 'pixel'
+  | 'darkFantasy'
+  | 'neon';
+
+export type AvatarDescription = {
+  prompt: string;
+  style: AvatarStyle;
+};
 
 type FirebaseStorageUrl = `https://firebasestorage.googleapis.com${string}`;
 
@@ -40,6 +46,7 @@ export type GeneratedAvatarType = {
   url: string;
   name: string;
   prompt: string;
+  style?: AvatarStyle;
   extension: 'png';
   createdAt: Date;
   adjustments?: AdjustState;

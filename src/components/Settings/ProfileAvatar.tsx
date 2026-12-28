@@ -1,35 +1,11 @@
 import React from 'react';
-import Box from '@mui/material/Box';
 import ButtonBase from '@mui/material/ButtonBase';
 import Typography from '@mui/material/Typography';
 import Avatar from '@mui/material/Avatar';
-import type { SxProps } from '@mui/material/styles';
 
 type ProfileAvatarProps = {
   src: string;
   onUpload: (file: File, imageUrl: string) => void;
-};
-
-const buttonBaseSx: SxProps = {
-  border: '2px dashed #fff',
-  borderRadius: '50%',
-  width: '140px',
-  height: '140px',
-  padding: 2,
-  position: 'relative',
-  backgroundColor: '#ebe9e90f',
-  '&:has(:focus-visible)': {
-    outline: '2px solid',
-    outlineOffset: '2px',
-  },
-};
-
-const avatarSx: SxProps = {
-  top: 'calc(50% - 63px)',
-  left: 'calc(50% - 63px)',
-  width: '126px',
-  height: '126px',
-  position: 'absolute',
 };
 
 export default function ProfileAvatar({
@@ -48,35 +24,42 @@ export default function ProfileAvatar({
     }
   };
   return (
-    <Box>
-      <ButtonBase
-        component="label"
-        role={undefined}
-        tabIndex={-1}
-        aria-label="Avatar image"
-        sx={buttonBaseSx}
-      >
-        <Avatar src={src} sx={avatarSx} />
-        <input
-          type="file"
-          accept="image/*"
-          style={{
-            border: 0,
-            clip: 'rect(0 0 0 0)',
-            height: '1px',
-            margin: '-1px',
-            overflow: 'hidden',
-            padding: 0,
-            position: 'absolute',
-            whiteSpace: 'nowrap',
-            width: '1px',
-          }}
-          onChange={handleAvatarChange}
-        />
-      </ButtonBase>
-      <Typography variant="caption" component="p">
-        Click or drop image to upload
+    <ButtonBase
+      component="label"
+      role={undefined}
+      tabIndex={-1}
+      sx={{
+        alignSelf: 'center',
+        flexDirection: 'column',
+        gap: 1,
+        borderRadius: '16px',
+        color: 'primary.light',
+        '&:has(:focus-visible)': {
+          outline: '2px solid',
+          outlineOffset: '6px',
+        },
+      }}
+    >
+      <Avatar src={src} alt="" sx={{ width: 104, height: 104 }} />
+      <Typography variant="subtitle2" component="span">
+        Change picture
       </Typography>
-    </Box>
+      <input
+        type="file"
+        accept="image/*"
+        style={{
+          border: 0,
+          clip: 'rect(0 0 0 0)',
+          height: '1px',
+          margin: '-1px',
+          overflow: 'hidden',
+          padding: 0,
+          position: 'absolute',
+          whiteSpace: 'nowrap',
+          width: '1px',
+        }}
+        onChange={handleAvatarChange}
+      />
+    </ButtonBase>
   );
 }

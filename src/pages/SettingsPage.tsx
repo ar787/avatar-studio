@@ -1,5 +1,5 @@
-import { Stack, Typography } from '@mui/material';
 import Box from '@mui/material/Box';
+import Stack from '@mui/material/Stack';
 
 import ProfileAvatar from '@/components/Settings/ProfileAvatar';
 import ProfileForm from '@/components/Settings/ProfileForm';
@@ -44,10 +44,17 @@ export default function SettingsPage() {
   };
 
   return (
-    <Box sx={{ marginTop: 6 }}>
-      <PageHeader title="Profile Settings" />
-      <Box sx={{ display: 'flex', justifyContent: 'center' }}>
-        <Stack spacing={2} sx={{ width: { xs: '100%', md: '50%' } }}>
+    <Box sx={{ maxWidth: 480, mx: 'auto' }}>
+      <PageHeader title="Settings" backTo="/" />
+      <Stack spacing={2}>
+        <Stack
+          spacing={2.5}
+          sx={{
+            p: 2.5,
+            borderRadius: '20px',
+            backgroundColor: 'surface.background',
+          }}
+        >
           <ProfileAvatar
             src={profile?.picture ?? ''}
             onUpload={handleUpdateProfilePicture}
@@ -59,10 +66,11 @@ export default function SettingsPage() {
             }}
             onSubmit={handleOnSubmit}
           />
-          <Typography variant="caption">Account</Typography>
-          <Button onClick={logOut}>Sign out</Button>
         </Stack>
-      </Box>
+        <Button variant="outlined" size="large" fullWidth onClick={logOut}>
+          Sign out
+        </Button>
+      </Stack>
     </Box>
   );
 }

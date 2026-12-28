@@ -59,7 +59,6 @@ export default function AlbumRenameDialog({
             if (e.key === 'Enter') handleConfirm();
             if (e.key === 'Escape') onClose();
           }}
-          sx={{ mt: 1 }}
         />
       </DialogContent>
       <DialogActions>

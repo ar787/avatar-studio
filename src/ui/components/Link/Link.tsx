@@ -6,8 +6,17 @@ import type { LinkProps as MuiLinkProps } from '@mui/material/Link';
 export type LinkProps = MuiLinkProps;
 
 const MuiLinkComponent = React.forwardRef<HTMLAnchorElement, MuiLinkProps>(
-  ({ underline = 'none', variant = 'body1', ...rest }, ref) => (
-    <MuiLink ref={ref} underline={underline} variant={variant} {...rest} />
+  (
+    { underline = 'none', variant = 'body2', color = 'primary.light', ...rest },
+    ref,
+  ) => (
+    <MuiLink
+      ref={ref}
+      underline={underline}
+      variant={variant}
+      color={color}
+      {...rest}
+    />
   ),
 );
 

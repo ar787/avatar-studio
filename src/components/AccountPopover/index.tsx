@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { useNavigate } from '@tanstack/react-router';
 
 import { type MenuProps } from '@ui/components/Menu';
-import IconButton from '@mui/material/IconButton';
-import AccountCircle from '@mui/icons-material/AccountCircle';
+import AccountCircle from '@mui/icons-material/PersonOutlined';
+import GlassIconButton from '@ui/components/GlassIconButton';
 
 import { useNotification } from '@hooks/useNotification';
 import type { UserProfile } from '@/types/userProfile';
@@ -13,15 +13,8 @@ import { useSignOut } from './hooks/useSignOut';
 import { Avatar } from '@mui/material';
 
 const slotProps: MenuProps['slotProps'] = {
-  paper: {
-    sx: {
-      padding: '10px',
-      borderRadius: '1rem',
-    },
-  },
-  list: {
-    sx: { maxWidth: 400, minWidth: 260 },
-  },
+  paper: { sx: { mt: 1 } },
+  list: { sx: { maxWidth: 400, minWidth: 260 } },
 };
 
 type AccountPopoverProps = {
@@ -49,7 +42,7 @@ export default function AccountPopover({
     },
   });
   const handleSingIn = () => {
-    navigate({ to: '/sign-in', replace: true });
+    navigate({ to: '/sign-in' });
   };
 
   const handleOpen = (event: React.MouseEvent<HTMLElement>) => {
@@ -62,13 +55,21 @@ export default function AccountPopover({
 
   return (
     <>
-      <IconButton onClick={handleOpen} color="inherit">
+      <GlassIconButton
+        onClick={handleOpen}
+        aria-label="Account"
+        sx={{ width: 36, height: 36, p: 0 }}
+      >
         {profile?.picture ? (
-          <Avatar src={profile.picture} sx={{ width: 30, height: 30 }} />
+          <Avatar
+            src={profile.picture}
+            alt=""
+            sx={{ width: '100%', height: '100%' }}
+          />
         ) : (
-          <AccountCircle />
+          <AccountCircle sx={{ fontSize: 22 }} />
         )}
-      </IconButton>
+      </GlassIconButton>
       <AccountMenu
         anchorEl={anchorEl}
         isAuthenticated={isAuthenticated}

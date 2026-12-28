@@ -1,62 +1,73 @@
-import { AppBar, Toolbar, Box, IconButton } from '@mui/material';
-import MenuIcon from '@mui/icons-material/Menu';
-// import NotificationsOutlinedIcon from '@mui/icons-material/NotificationsOutlined';
+import AppBar from '@mui/material/AppBar';
+import Box from '@mui/material/Box';
+import Toolbar from '@mui/material/Toolbar';
+import { Link } from '@tanstack/react-router';
 
 import { useAppSelector } from '@/store/hooks';
 import { useAuth } from '@/hooks/useAuth';
 import { selectIsAuthenticated } from '@/store/auth/authSelectors';
 import { selectUserProfile } from '@/store/user/userSelectors';
-import CardDisplay from '@/components/CardDisplay';
+import CreditsBadge from '@/components/CreditsBadge';
 import AccountPopover from '@/components/AccountPopover';
+import NavTabs from '@/components/NavTabs';
 
-type HeaderBarProps = {
-  onToggleSidebar: () => void;
-};
-
-export default function HeaderBar({
-  onToggleSidebar,
-}: Readonly<HeaderBarProps>) {
+export default function HeaderBar() {
   const { logOut } = useAuth();
   const isAuthenticated = useAppSelector(selectIsAuthenticated);
   const profile = useAppSelector(selectUserProfile);
 
   return (
     <AppBar
-      position="static"
-      sx={{
-        backgroundColor: '#1b1d1f',
-        backgroundImage: 'none',
-        borderBottom: '1px solid #d6e1ff1f',
-        boxShadow: 'none',
-      }}
+      position="sticky"
+      elevation={0}
+      sx={(theme) => ({
+        backgroundColor: 'surface.bar',
+        backdropFilter: theme.materialBlur,
+      })}
     >
       <Toolbar
-        sx={{ minHeight: '56px !important', px: '20px !important', gap: 1.5 }}
+        sx={{
+          width: '100%',
+          maxWidth: 1168,
+          mx: 'auto',
+          minHeight: '60px !important',
+          px: { xs: 2, sm: 3 },
+        }}
       >
-        <IconButton
-          onClick={onToggleSidebar}
-          aria-label="Toggle sidebar"
-          sx={{ color: '#fff', width: 36, height: 36, borderRadius: 1 }}
-        >
-          <MenuIcon />
-        </IconButton>
-
-        <Box sx={{ flexGrow: 1 }} />
-
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
-          {isAuthenticated && <CardDisplay credits={profile?.credits ?? 0} />}
-          {/* <IconButton
-            aria-label="Notifications (not yet implemented)"
-            disabled
+        <Box sx={{ flex: 1, display: 'flex' }}>
+          <Box
+            component={Link}
+            to="/"
             sx={{
-              color: 'rgba(255,255,255,0.7)',
-              width: 36,
-              height: 36,
-              '&.Mui-disabled': { color: 'rgba(255,255,255,0.7)' },
+              display: 'flex',
+              alignItems: 'center',
+              gap: 1.25,
+              color: 'text.primary',
+              fontSize: 17,
+              fontWeight: 700,
+              letterSpacing: '-0.02em',
+              textDecoration: 'none',
             }}
           >
-            <NotificationsOutlinedIcon />
-          </IconButton> */}
+            <img src="/app-icon.png" alt="" width={32} height={32} />
+            MyProfileAvatar
+          </Box>
+        </Box>
+
+        <Box sx={{ display: { xs: 'none', md: 'block' } }}>
+          <NavTabs placement="top" />
+        </Box>
+
+        <Box
+          sx={{
+            flex: 1,
+            display: 'flex',
+            justifyContent: 'flex-end',
+            alignItems: 'center',
+            gap: 1,
+          }}
+        >
+          {isAuthenticated && <CreditsBadge credits={profile?.credits ?? 0} />}
           <AccountPopover
             profile={profile}
             isAuthenticated={isAuthenticated}

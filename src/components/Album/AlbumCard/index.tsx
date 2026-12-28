@@ -1,16 +1,31 @@
 import { useState } from 'react';
 import type { Album } from '@/types/album';
-import { Grid } from '@mui/material';
 import Box from '@mui/material/Box';
-import Card from '@mui/material/Card';
-import CardContent from '@mui/material/CardContent';
-import IconButton from '@mui/material/IconButton';
 import Typography from '@mui/material/Typography';
-import PhotoLibraryIcon from '@mui/icons-material/PhotoLibrary';
+import { styled } from '@mui/material/styles';
+import PhotoAlbumIcon from '@mui/icons-material/PhotoAlbumOutlined';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
-import { Link } from '@tanstack/react-router';
+import { createLink } from '@tanstack/react-router';
+import GlassIconButton from '@ui/components/GlassIconButton';
 import AlbumCardMenu from './AlbumCardMenu';
 import AlbumRenameDialog from '../AlbumRenameDialog';
+
+const CardAnchor = styled('a')(({ theme }) => ({
+  display: 'block',
+  padding: 8,
+  borderRadius: 20,
+  color: theme.palette.text.primary,
+  backgroundColor: theme.palette.surface.background,
+  textDecoration: 'none',
+  transition: theme.transitions.create('background-color'),
+  '&:hover': { backgroundColor: theme.palette.surface.elevated },
+  '&:focus-visible': {
+    outline: `2px solid ${theme.palette.primary.light}`,
+    outlineOffset: 2,
+  },
+}));
+
+const CardLink = createLink(CardAnchor);
 
 type AlbumCardProps = {
   album: Album;
@@ -27,8 +42,6 @@ export default function AlbumCard({
   const [renameOpen, setRenameOpen] = useState(false);
 
   const handleMenuOpen = (e: React.MouseEvent<HTMLElement>) => {
-    e.preventDefault();
-    e.stopPropagation();
     setAnchorEl(e.currentTarget);
   };
 
@@ -45,82 +58,38 @@ export default function AlbumCard({
   };
 
   return (
-    <Grid>
-      <Link
-        to="/albums/$albumId"
-        params={{ albumId: album.id }}
-        style={{ textDecoration: 'none' }}
-      >
-        <Card
-          sx={(theme) => ({
-            width: 250,
-            borderRadius: 3,
-            overflow: 'hidden',
-            border: `1px solid ${theme.palette.surface.border}`,
-            backgroundColor: theme.palette.background.paper,
-            transition: 'transform 0.2s ease, box-shadow 0.2s ease',
-            '&:hover': {
-              transform: 'translateY(-4px)',
-              boxShadow: theme.shadows[8],
-            },
-          })}
+    <Box sx={{ position: 'relative' }}>
+      <CardLink to="/albums/$albumId" params={{ albumId: album.id }}>
+        <Box
+          sx={{
+            aspectRatio: '3 / 2',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            borderRadius: '12px',
+            backgroundColor: 'surface.elevated',
+          }}
         >
-          <Box
-            sx={{
-              position: 'relative',
-              height: 130,
-              background:
-                'linear-gradient(135deg, #2d1b69 0%, #6b21a8 60%, #7c3aed 100%)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-          >
-            <PhotoLibraryIcon
-              sx={{ fontSize: 56, color: 'rgba(255,255,255,0.75)' }}
-            />
-            <IconButton
-              size="small"
-              onClick={handleMenuOpen}
-              sx={{
-                position: 'absolute',
-                top: 6,
-                right: 6,
-                color: 'rgba(255,255,255,0.85)',
-                backgroundColor: 'rgba(0,0,0,0.25)',
-                backdropFilter: 'blur(4px)',
-                transition: 'background-color 0.2s ease, opacity 0.2s ease',
-                '.MuiPaper-root:hover &': {
-                  opacity: 1,
-                },
-              }}
-            >
-              <MoreHorizIcon fontSize="small" />
-            </IconButton>
-          </Box>
-          <CardContent sx={{ p: 1.5, '&:last-child': { pb: 1.5 } }}>
-            <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
-              <Typography
-                variant="subtitle2"
-                fontWeight={600}
-                noWrap
-                title={album.name}
-              >
-                {album.name}
-              </Typography>
-              <Typography
-                variant="caption"
-                fontWeight={600}
-                noWrap
-                color={album.avatarCount ? undefined : 'textDisabled'}
-                title={String(album.avatarCount)}
-              >
-                {album.avatarCount} images
-              </Typography>
-            </Box>
-          </CardContent>
-        </Card>
-      </Link>
+          <PhotoAlbumIcon sx={{ fontSize: 44, color: 'primary.light' }} />
+        </Box>
+        <Box sx={{ px: 0.5, pt: 1.25, pb: 0.5 }}>
+          <Typography variant="subtitle2" noWrap title={album.name}>
+            {album.name}
+          </Typography>
+          <Typography variant="caption" color="text.secondary">
+            {album.avatarCount} {album.avatarCount === 1 ? 'image' : 'images'}
+          </Typography>
+        </Box>
+      </CardLink>
+
+      <GlassIconButton
+        size="small"
+        aria-label={`Options for ${album.name}`}
+        onClick={handleMenuOpen}
+        sx={{ position: 'absolute', top: 16, right: 16 }}
+      >
+        <MoreHorizIcon fontSize="small" />
+      </GlassIconButton>
 
       <AlbumCardMenu
         anchorEl={anchorEl}
@@ -135,6 +104,6 @@ export default function AlbumCard({
         onClose={() => setRenameOpen(false)}
         onConfirm={(name: string) => onRename(album.id, name)}
       />
-    </Grid>
+    </Box>
   );
 }

@@ -35,7 +35,7 @@ export default function AlbumCreationDialog({
     try {
       await onCreate(value);
       handleOnClose();
-      notify.success('Album successfully has created');
+      notify.success('Album created.');
     } catch {
       notify.error('Something went wrong');
     }
@@ -48,15 +48,14 @@ export default function AlbumCreationDialog({
       disableRestoreFocus
       maxWidth="xs"
     >
-      <DialogTitle>Create Album</DialogTitle>
+      <DialogTitle>New album</DialogTitle>
       <DialogContent>
         <TextField
           fullWidth
           autoFocus
-          label="New album"
+          label="Album name"
           variant="outlined"
           value={value}
-          sx={{ mt: 1 }}
           onChange={(e) => setValue(e.target.value)}
         />
       </DialogContent>

@@ -1,6 +1,7 @@
-import { Box, ListItem, ListItemButton, Typography } from '@mui/material';
+import { ListItem } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import { useState } from 'react';
+import Button from '@ui/components/Button';
 import TextField from '@/ui/components/TextField';
 import { useNotification } from '@/hooks';
 
@@ -34,60 +35,39 @@ export default function AlbumChooseNewAlbum({
   };
 
   return (
-    <ListItem>
+    <ListItem disablePadding>
       {isNewAlbum ? (
-        <Box sx={{ height: '68px', width: '100%' }}>
-          <TextField
-            autoFocus
-            fullWidth
-            placeholder="Album name"
-            value={albumName}
-            disabled={loading}
-            onChange={(e) => setAlbumName(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && !loading) {
-                handleSubmit();
-              }
-              if (e.key === 'Escape') {
-                setIsNewAlbum(false);
-                setAlbumName('');
-              }
-            }}
-            onBlur={handleSubmit}
-          />
-        </Box>
+        <TextField
+          autoFocus
+          fullWidth
+          placeholder="Album name"
+          value={albumName}
+          disabled={loading}
+          onChange={(e) => setAlbumName(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' && !loading) {
+              handleSubmit();
+            }
+            if (e.key === 'Escape') {
+              setIsNewAlbum(false);
+              setAlbumName('');
+            }
+          }}
+          onBlur={handleSubmit}
+        />
       ) : (
-        <ListItemButton
+        <Button
+          variant="outlined"
+          size="large"
+          fullWidth
+          startIcon={<AddIcon />}
           onClick={() => {
             setIsNewAlbum(true);
             onOpen();
           }}
-          sx={(theme) => ({
-            borderRadius: 2,
-            border: '2px dashed',
-            borderColor: theme.palette.divider,
-            '&:hover': {
-              backgroundColor: theme.palette.customAction.menuHover,
-            },
-          })}
         >
-          <Box
-            sx={{
-              borderRadius: 2,
-              opacity: 0.4,
-              backgroundColor: (theme) => theme.palette.action.hover,
-              height: '50px',
-              width: '50px',
-              display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'center',
-              marginRight: 1,
-            }}
-          >
-            <AddIcon />
-          </Box>
-          <Typography> New album</Typography>
-        </ListItemButton>
+          New album
+        </Button>
       )}
     </ListItem>
   );

@@ -23,8 +23,19 @@
         "destination": "/support.html"
       },
       {
-        "source": "**",
+        "source": "!/assets/**",
         "destination": "/index.html"
+      }
+    ],
+    "headers": [
+      {
+        "regex": "^/[^.]*$",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
       }
     ]
   },

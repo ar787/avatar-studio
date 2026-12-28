@@ -1,9 +1,18 @@
 import type React from 'react';
 import Box from '@mui/material/Box';
-import Container from '@mui/material/Container';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
+import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
+import {
+  Link,
+  useCanGoBack,
+  useLocation,
+  useNavigate,
+  useRouter,
+} from '@tanstack/react-router';
+
+import GlassIconButton from '@ui/components/GlassIconButton';
 
 type AuthLayoutProps = {
   children: React.ReactNode;
@@ -17,50 +26,70 @@ export default function AuthLayout({
   footer,
   children,
 }: Readonly<AuthLayoutProps>) {
+  const router = useRouter();
+  const navigate = useNavigate();
+  const canGoBack = useCanGoBack();
+  const hasSignedOut = useLocation({
+    select: ({ state }) => state.hasSignedOut === true,
+  });
+
+  const handleBack = () => {
+    if (canGoBack && !hasSignedOut) {
+      router.history.back();
+      return;
+    }
+    navigate({ to: '/', replace: true });
+  };
+
   return (
     <Box
+      component="main"
       sx={{
-        background:
-          'linear-gradient(0deg, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.62) 100%), rgb(70,70,70)',
-        minHeight: '100vh',
-        overflowY: 'auto',
+        position: 'relative',
+        minHeight: '100dvh',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 3,
+        px: 2,
+        py: 4,
       }}
     >
-      <Container
-        disableGutters
+      <GlassIconButton
+        aria-label="Go back"
+        onClick={handleBack}
         sx={{
-          minHeight: '100vh',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          position: 'relative',
-          px: { xs: 2, sm: 3 },
-          py: { xs: 3, sm: 4 },
+          position: 'absolute',
+          top: 'calc(12px + env(safe-area-inset-top))',
+          left: { xs: 16, sm: 24 },
         }}
       >
-        <Paper
-          sx={{
-            width: { xs: '100%', sm: 480 },
-            p: { xs: 3, sm: 4 },
-            borderRadius: '24px',
-            backgroundColor: 'rgba(255,255,255,0.05)',
-            border: '1px solid rgba(255,255,255,0.1)',
-            backdropFilter: 'blur(10px)',
-            boxShadow: '0px 8px 32px rgba(0,0,0,0.3)',
-          }}
-        >
-          <Stack spacing={{ xs: 3, sm: 4 }}>
-            <Typography variant="h2" color="#fff" textAlign="center">
-              {title}
-            </Typography>
-            {children}
-            <Stack spacing={1}>
-              {submitAction}
-              {footer}
-            </Stack>
-          </Stack>
-        </Paper>
-      </Container>
+        <ChevronLeftIcon />
+      </GlassIconButton>
+      <Stack alignItems="center" spacing={2}>
+        <Link to="/" aria-label="MyProfileAvatar" style={{ lineHeight: 0 }}>
+          <img src="/app-icon.png" alt="" width={72} height={72} />
+        </Link>
+        <Typography variant="h1" textAlign="center">
+          {title}
+        </Typography>
+      </Stack>
+      <Paper
+        elevation={0}
+        sx={{
+          width: '100%',
+          maxWidth: 420,
+          p: { xs: 2.5, sm: 3 },
+          borderRadius: '24px',
+        }}
+      >
+        <Stack spacing={2.5}>
+          {children}
+          {submitAction}
+          {footer}
+        </Stack>
+      </Paper>
     </Box>
   );
 }

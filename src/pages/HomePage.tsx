@@ -1,65 +1,88 @@
-import { useCallback, useEffect, useState } from 'react';
-
-import { Box, Grid, Fade } from '@mui/material';
-import type { GridBaseProps } from '@mui/material/PigmentGrid';
+import { useCallback, useState } from 'react';
+import Box from '@mui/material/Box';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
 
 import AvatarCard from '@/components/AvatarCard';
+import AvatarCreation from '@/components/AvatarCreation';
 import AvatarView from '@/components/AvatarView';
+import CreationsRow from '@/components/CreationsRow';
+import LoadErrorState from '@/components/LoadErrorState';
+import LoadingIndicator from '@/components/LoadingIndicator';
+import { PageHeader } from '@/components/PageHeader';
 import type { AvatarType } from '@/types/avatar';
-import { useAvatars } from '@/hooks/queries/avatars';
-
-const sizes: GridBaseProps['size'] = { xs: 4, md: 4, lg: 2 };
-const STAGGER = 80;
-const ANIM_DURATION = 600;
+import { useAvatars, useGeneratedAvatars } from '@/hooks/queries/avatars';
+import { useAppSelector } from '@/store/hooks';
+import { selectIsAuthenticated } from '@/store/auth/authSelectors';
 
 export default function HomePage() {
-  const { avatars } = useAvatars();
-  const [show, setShow] = useState(false);
-  const [avatar, setAvatar] = useState<AvatarType>();
+  const isAuthenticated = useAppSelector(selectIsAuthenticated);
+  const { generatedAvatars } = useGeneratedAvatars({
+    enabled: isAuthenticated,
+  });
 
-  useEffect(() => {
-    queueMicrotask(() => setShow(true));
-  }, []);
+  return (
+    <>
+      <PageHeader title="Avatars" />
+      <Stack spacing={3.5}>
+        <AvatarCreation />
+        {generatedAvatars.length > 0 && (
+          <CreationsRow avatars={generatedAvatars} />
+        )}
+        <Explore />
+      </Stack>
+    </>
+  );
+}
+
+function Explore() {
+  const { avatars, isLoading, error, refetch } = useAvatars();
+  const [avatar, setAvatar] = useState<AvatarType>();
+  const [open, setOpen] = useState(false);
 
   const handleClick = useCallback((avatar: AvatarType) => {
     setAvatar(avatar);
-  }, []);
-
-  const handleCloseAvatarDialog = useCallback(() => {
-    setAvatar(undefined);
+    setOpen(true);
   }, []);
 
   return (
-    <Box sx={{ paddingTop: 5 }}>
-      <Grid container spacing={2} sx={{ mt: 4 }}>
-        {avatars.map((el, index) => (
-          <Fade
-            in={show}
-            key={el.name}
-            timeout={ANIM_DURATION}
-            style={{
-              transitionDelay: `${index * STAGGER}ms`,
-            }}
-          >
-            <Grid size={sizes}>
-              <Box>
-                <AvatarCard
-                  avatar={el}
-                  name={`avatar-${index}`}
-                  onClick={handleClick}
-                />
-              </Box>
-            </Grid>
-          </Fade>
+    <section>
+      <Typography variant="h3" component="h2" sx={{ mb: 1.25 }}>
+        Explore
+      </Typography>
+
+      {isLoading && <LoadingIndicator />}
+
+      {error && (
+        <LoadErrorState title="Can't load avatars" onRetry={() => refetch()} />
+      )}
+
+      <Box
+        sx={{
+          display: 'grid',
+          gridTemplateColumns: {
+            xs: 'repeat(3, minmax(0, 1fr))',
+            md: 'repeat(6, minmax(0, 1fr))',
+          },
+          gap: { xs: 1, md: 1.5 },
+        }}
+      >
+        {avatars.map((avatar, index) => (
+          <AvatarCard
+            key={avatar.name}
+            avatar={avatar}
+            name={`avatar-${index}`}
+            onClick={handleClick}
+          />
         ))}
-      </Grid>
+      </Box>
 
       <AvatarView
-        open={avatar !== undefined}
+        open={open}
         imageUrl={avatar?.imageUrl ?? ''}
         name={avatar?.name ?? ''}
-        onClose={handleCloseAvatarDialog}
+        onClose={() => setOpen(false)}
       />
-    </Box>
+    </section>
   );
 }

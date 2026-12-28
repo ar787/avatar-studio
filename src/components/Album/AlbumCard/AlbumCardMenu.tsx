@@ -1,6 +1,6 @@
 import { MenuItem, ListItemIcon, ListItemText } from '@mui/material';
-import EditIcon from '@mui/icons-material/Edit';
-import DeleteIcon from '@mui/icons-material/Delete';
+import EditIcon from '@mui/icons-material/EditOutlined';
+import DeleteIcon from '@mui/icons-material/DeleteOutlined';
 import Menu from '@ui/components/Menu';
 
 type AlbumCardMenuProps = {
@@ -26,7 +26,7 @@ export default function AlbumCardMenu({
     >
       <MenuItem onClick={onRename}>
         <ListItemIcon>
-          <EditIcon sx={{ color: 'primary.contrastText' }} fontSize="small" />
+          <EditIcon fontSize="small" />
         </ListItemIcon>
         <ListItemText>Rename</ListItemText>
       </MenuItem>

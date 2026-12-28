@@ -40,8 +40,14 @@ export const AvatarEditorCanvas = forwardRef<AvatarEditorCanvasRef, Props>(
         sx={{
           display: 'flex',
           justifyContent: 'center',
-          borderRadius: 2,
+          borderRadius: '16px',
           overflow: 'hidden',
+          '& .canvas-container': {
+            maxWidth: '100%',
+            height: 'auto !important',
+            aspectRatio: '1',
+          },
+          '& canvas': { width: '100% !important', height: '100% !important' },
         }}
       >
         <ReactCrop

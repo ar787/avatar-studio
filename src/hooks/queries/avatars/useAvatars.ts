@@ -7,9 +7,10 @@ export function useAvatars() {
     data: avatars = [],
     isLoading,
     error,
+    refetch,
   } = useQuery({
     queryKey: queryKeys.avatars(),
     queryFn: getAvatars,
   });
-  return { avatars, isLoading, error };
+  return { avatars, isLoading, error, refetch };
 }

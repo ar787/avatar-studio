@@ -8,21 +8,18 @@ import { GoogleIcon } from '@/ui/icons';
 
 type GoogleSignInButtonProps = {
   title: string;
+  redirect?: string;
 };
 
 const sx: SxProps = {
-  justifyContent: 'start',
-  gap: '20px',
-  backgroundColor: '#e8f0fe',
-  color: '#202124',
-  fontSize: '16px',
-  '&:hover': {
-    backgroundColor: '#d1e3fa',
-  },
+  backgroundColor: '#fff',
+  color: '#1f1f1f',
+  '&:hover': { backgroundColor: '#e8e8ed' },
 };
 
 export default function GoogleSignInButton({
   title,
+  redirect = '/',
 }: Readonly<GoogleSignInButtonProps>) {
   const navigate = useNavigate();
   const { signInWithGoogle } = useAuth();
@@ -31,7 +28,7 @@ export default function GoogleSignInButton({
   async function onSignInByGoogle() {
     try {
       await signInWithGoogle();
-      navigate({ to: '/' });
+      navigate({ href: redirect });
     } catch {
       notify.error('Something went wrong. Please try again later.');
     }
@@ -40,7 +37,7 @@ export default function GoogleSignInButton({
   return (
     <Button
       startIcon={<GoogleIcon />}
-      size="medium"
+      size="large"
       onClick={onSignInByGoogle}
       sx={sx}
     >

@@ -1,48 +1,32 @@
-import Box from '@mui/material/Box';
+import ButtonBase from '@mui/material/ButtonBase';
 import Typography from '@mui/material/Typography';
-import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
-import type { BoxProps } from '@mui/material/Box';
+import AddIcon from '@mui/icons-material/Add';
 
 type NewAlbumProps = {
-  onClick: BoxProps['onClick'];
+  onClick: () => void;
 };
 
 export default function NewAlbum({ onClick }: Readonly<NewAlbumProps>) {
   return (
-    <Box
+    <ButtonBase
       onClick={onClick}
       sx={(theme) => ({
-        width: 250,
-        height: 176,
-        borderRadius: 3,
-        border: `2px dashed ${theme.palette.divider}`,
-        display: 'flex',
+        width: '100%',
+        minHeight: 160,
         flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: 1,
-        cursor: 'pointer',
-        transition: 'border-color 0.2s ease, background-color 0.2s ease',
-        '&:hover': {
-          borderColor: theme.palette.primary.main,
-          backgroundColor: theme.palette.customAction.menuHover,
-          '& .new-album-icon': {
-            color: theme.palette.primary.main,
-          },
-        },
+        gap: 0.75,
+        borderRadius: '20px',
+        border: `1.5px dashed ${theme.palette.surface.fillHover}`,
+        color: 'primary.light',
+        transition: theme.transitions.create('background-color'),
+        '&:hover': { backgroundColor: 'surface.background' },
+        '&.Mui-focusVisible': { borderColor: 'primary.light' },
       })}
     >
-      <AddCircleOutlineIcon
-        className="new-album-icon"
-        sx={{
-          fontSize: 40,
-          color: 'text.disabled',
-          transition: 'color 0.2s ease',
-        }}
-      />
-      <Typography variant="body2" color="text.secondary">
+      <AddIcon sx={{ fontSize: 32 }} />
+      <Typography variant="subtitle2" component="span">
         New album
       </Typography>
-    </Box>
+    </ButtonBase>
   );
 }

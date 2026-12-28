@@ -1,11 +1,7 @@
 import React from 'react';
-import {
-  Card,
-  CardActionArea,
-  CardMedia,
-  type CardMediaProps,
-  type SxProps,
-} from '@mui/material';
+import ButtonBase from '@mui/material/ButtonBase';
+
+import AvatarImage from '@/components/AvatarImage';
 import type { AvatarType } from '@/types/avatar';
 
 type AvatarCardProps = {
@@ -14,39 +10,29 @@ type AvatarCardProps = {
   name: string;
 };
 
-const sx: SxProps = {
-  WebkitTouchCallout: 'none',
-  userSelect: 'none',
-  WebkitUserSelect: 'none',
-};
-
 function AvatarCard({ avatar, name, onClick }: Readonly<AvatarCardProps>) {
-  const handleOnClick = () => {
-    onClick(avatar);
-  };
-
-  const onContextMenu: CardMediaProps['onContextMenu'] = (e) => {
-    e.preventDefault();
-  };
-
   return (
-    <Card variant="elevation" sx={{ borderRadius: '16px' }}>
-      <CardActionArea
-        onClick={handleOnClick}
-        tabIndex={0}
-        aria-label={`Open avatar ${avatar.name}`}
-      >
-        <CardMedia
-          component="img"
-          src={avatar.imageUrl}
-          alt={name}
-          draggable={false}
-          sizes="20"
-          sx={sx}
-          onContextMenu={onContextMenu}
-        />
-      </CardActionArea>
-    </Card>
+    <ButtonBase
+      onClick={() => onClick(avatar)}
+      onContextMenu={(e) => e.preventDefault()}
+      aria-label={`Open avatar ${avatar.name}`}
+      sx={(theme) => ({
+        display: 'block',
+        width: '100%',
+        borderRadius: '12px',
+        overflow: 'hidden',
+        transition: 'transform 0.2s ease',
+        '@media (hover: hover)': {
+          '&:hover': { transform: 'scale(1.03)' },
+        },
+        '&.Mui-focusVisible': {
+          outline: `2px solid ${theme.palette.primary.light}`,
+          outlineOffset: 2,
+        },
+      })}
+    >
+      <AvatarImage src={avatar.imageUrl} alt={name} />
+    </ButtonBase>
   );
 }
 
