@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { generateUniqueFileName } from '@/utils/generateUniqueFileName';
+import { saveBlob } from '@/utils/saveBlob';
 
 type UseFileDownloadProps = {
   onDownload: () => Promise<Blob>;
@@ -21,14 +22,7 @@ export function useFileDownload({
       setLoading(true);
       const blob = await onDownload();
       onSuccess();
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = generateUniqueFileName('avatar', 'png');
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
+      saveBlob(blob, generateUniqueFileName('avatar', 'png'));
     } catch {
       onError();
     } finally {

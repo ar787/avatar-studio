@@ -45,7 +45,7 @@ export default function SettingsPage() {
 
   return (
     <Box sx={{ maxWidth: 480, mx: 'auto' }}>
-      <PageHeader title="Settings" showsBack />
+      <PageHeader title="Settings" backTo="/" />
       <Stack spacing={2}>
         <Stack
           spacing={2.5}

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from '@tanstack/react-router';
+import { useNavigate, useSearch } from '@tanstack/react-router';
 import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined';
 import VisibilityOffOutlinedIcon from '@mui/icons-material/VisibilityOffOutlined';
 import IconButton from '@mui/material/IconButton';
@@ -20,6 +20,7 @@ import GoogleSignInButton from '@/components/GoogleSignInButton';
 export default function SignInPage() {
   const [toggle, setToggle] = useState(false);
   const navigate = useNavigate();
+  const { redirect } = useSearch({ from: '/sign-in' });
   const notify = useNotification();
   const { signIn } = useAuth();
 
@@ -36,7 +37,7 @@ export default function SignInPage() {
     }),
     authAction: signIn,
     onSuccess: () => {
-      navigate({ to: '/' });
+      navigate({ href: redirect ?? '/' });
     },
     onUnexpectedError: () =>
       notify.error('Something went wrong. Please try again later.'),
@@ -50,13 +51,16 @@ export default function SignInPage() {
 
   const footer = (
     <Typography variant="body2" color="text.secondary" textAlign="center">
-      Do not have an account? <Link to="/sign-up">Sign up</Link>
+      Do not have an account?{' '}
+      <Link to="/sign-up" search={{ redirect }}>
+        Sign up
+      </Link>
     </Typography>
   );
 
   return (
     <AuthLayout title="Sign In" submitAction={submitAction} footer={footer}>
-      <GoogleSignInButton title="Sign in with Google" />
+      <GoogleSignInButton title="Sign in with Google" redirect={redirect} />
       <Divider sx={{ fontSize: 13, color: 'text.secondary' }}>or</Divider>
       <Stack spacing={1.5}>
         <TextField

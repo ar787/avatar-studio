@@ -6,16 +6,20 @@ import WarningIcon from '@mui/icons-material/WarningAmberRounded';
 import TextField from '@ui/components/TextField';
 
 type DescriptionFieldProps = {
+  label: string;
+  placeholder: string;
   value: string;
   maxLength: number;
-  isBlocked: boolean;
+  blockedMessage?: string;
   onChange: (value: string) => void;
 };
 
 export default function DescriptionField({
+  label,
+  placeholder,
   value,
   maxLength,
-  isBlocked,
+  blockedMessage,
   onChange,
 }: Readonly<DescriptionFieldProps>) {
   const isTooLong = value.length > maxLength;
@@ -26,13 +30,13 @@ export default function DescriptionField({
         <TextField
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          placeholder="A werewolf in a red coat under a full moon, glowing yellow eyes, misty forest"
-          error={isTooLong || isBlocked}
+          placeholder={placeholder}
+          error={isTooLong || blockedMessage !== undefined}
           fullWidth
           multiline
           minRows={3}
           maxRows={8}
-          slotProps={{ htmlInput: { 'aria-label': 'Describe your avatar' } }}
+          slotProps={{ htmlInput: { 'aria-label': label } }}
           sx={{ '& .MuiInputBase-multiline': { pb: '30px' } }}
         />
         <Typography
@@ -51,7 +55,7 @@ export default function DescriptionField({
         </Typography>
       </Box>
 
-      {isBlocked && (
+      {blockedMessage && (
         <Stack
           direction="row"
           spacing={1}
@@ -59,10 +63,7 @@ export default function DescriptionField({
           sx={{ color: 'warning.main' }}
         >
           <WarningIcon sx={{ fontSize: 20 }} />
-          <Typography variant="body2">
-            We can't make that one. Avatars can't show real people, famous
-            characters or graphic content.
-          </Typography>
+          <Typography variant="body2">{blockedMessage}</Typography>
         </Stack>
       )}
     </Stack>

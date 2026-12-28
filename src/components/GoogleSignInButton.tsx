@@ -8,6 +8,7 @@ import { GoogleIcon } from '@/ui/icons';
 
 type GoogleSignInButtonProps = {
   title: string;
+  redirect?: string;
 };
 
 const sx: SxProps = {
@@ -18,6 +19,7 @@ const sx: SxProps = {
 
 export default function GoogleSignInButton({
   title,
+  redirect = '/',
 }: Readonly<GoogleSignInButtonProps>) {
   const navigate = useNavigate();
   const { signInWithGoogle } = useAuth();
@@ -26,7 +28,7 @@ export default function GoogleSignInButton({
   async function onSignInByGoogle() {
     try {
       await signInWithGoogle();
-      navigate({ to: '/' });
+      navigate({ href: redirect });
     } catch {
       notify.error('Something went wrong. Please try again later.');
     }

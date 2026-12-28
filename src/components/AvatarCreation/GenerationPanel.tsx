@@ -2,13 +2,13 @@ import { useState } from 'react';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { keyframes } from '@mui/material/styles';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 
 import AIBadge from '@/components/AIBadge';
 import AvatarImage from '@/components/AvatarImage';
 import AvatarView from '@/components/AvatarView';
 import Button from '@ui/components/Button';
+import { shimmer } from '@ui/theme/shimmer';
 import { useFileDownload } from '@hooks/useFileDownload';
 import { useNotification } from '@hooks/useNotification';
 import {
@@ -48,11 +48,6 @@ export default function GenerationPanel({
   );
 }
 
-const shimmer = keyframes({
-  from: { backgroundPosition: '150% 0' },
-  to: { backgroundPosition: '-50% 0' },
-});
-
 function PendingAvatar({ prompt, style }: Readonly<AvatarDescription>) {
   return (
     <Stack spacing={2}>
@@ -69,11 +64,7 @@ function PendingAvatar({ prompt, style }: Readonly<AvatarDescription>) {
           borderRadius: '16px',
           textAlign: 'center',
           backgroundColor: 'surface.elevated',
-          backgroundImage:
-            'linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.08) 50%, transparent 65%)',
-          backgroundSize: '200% 100%',
-          animation: `${shimmer} 1.75s linear infinite`,
-          '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
+          ...shimmer,
         }}
       >
         <AutoAwesomeIcon sx={{ fontSize: 34, color: 'primary.light' }} />
@@ -155,7 +146,7 @@ function FinishedAvatar({
           disabled={isOutOfCredits}
           onClick={onTryAgain}
         >
-          <GenerateLabel text="Try again" />
+          <GenerateLabel text="Try again" credits={1} />
         </Button>
       </Stack>
       <AvatarView

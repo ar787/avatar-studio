@@ -32,7 +32,7 @@ export default function AlbumPage() {
     <>
       <PageHeader
         title={album?.albumMetadata.name ?? ''}
-        showsBack
+        backTo="/albums"
         action={
           album && (
             <GlassIconButton

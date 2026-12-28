@@ -92,9 +92,15 @@ export default function CreateAvatarCard({
           </Button>
         </Box>
         <DescriptionField
+          label="Describe your avatar"
+          placeholder="A werewolf in a red coat under a full moon, glowing yellow eyes, misty forest"
           value={prompt}
           maxLength={PROMPT_MAX_LENGTH}
-          isBlocked={isBlocked}
+          blockedMessage={
+            isBlocked
+              ? "We can't make that one. Avatars can't show real people, famous characters or graphic content."
+              : undefined
+          }
           onChange={handlePromptChange}
         />
       </Box>
@@ -128,7 +134,10 @@ export default function CreateAvatarCard({
         {isGuest ? (
           'Sign in to generate'
         ) : (
-          <GenerateLabel text={isGenerating ? 'Creating' : 'Generate'} />
+          <GenerateLabel
+            text={isGenerating ? 'Creating' : 'Generate'}
+            credits={1}
+          />
         )}
       </Button>
 

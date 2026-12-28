@@ -16,8 +16,12 @@ import { Route as LayoutIndexRouteImport } from './routes/_layout/index'
 import { Route as LayoutSettingsRouteImport } from './routes/_layout/settings'
 import { Route as LayoutAvatarGenerationRouteImport } from './routes/_layout/avatar-generation'
 import { Route as LayoutAboutRouteImport } from './routes/_layout/about'
+import { Route as LayoutArtworksIndexRouteImport } from './routes/_layout/artworks/index'
 import { Route as LayoutAlbumsIndexRouteImport } from './routes/_layout/albums/index'
+import { Route as LayoutArtworksNewRouteImport } from './routes/_layout/artworks/new'
+import { Route as LayoutArtworksArtworkIdRouteImport } from './routes/_layout/artworks/$artworkId'
 import { Route as LayoutAlbumsAlbumIdRouteImport } from './routes/_layout/albums/$albumId'
+import { Route as LayoutArtworksLibraryArtworkIdRouteImport } from './routes/_layout/artworks/library/$artworkId'
 
 const SignUpRoute = SignUpRouteImport.update({
   id: '/sign-up',
@@ -53,9 +57,24 @@ const LayoutAboutRoute = LayoutAboutRouteImport.update({
   path: '/about',
   getParentRoute: () => LayoutRoute,
 } as any)
+const LayoutArtworksIndexRoute = LayoutArtworksIndexRouteImport.update({
+  id: '/artworks/',
+  path: '/artworks/',
+  getParentRoute: () => LayoutRoute,
+} as any)
 const LayoutAlbumsIndexRoute = LayoutAlbumsIndexRouteImport.update({
   id: '/albums/',
   path: '/albums/',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutArtworksNewRoute = LayoutArtworksNewRouteImport.update({
+  id: '/artworks/new',
+  path: '/artworks/new',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutArtworksArtworkIdRoute = LayoutArtworksArtworkIdRouteImport.update({
+  id: '/artworks/$artworkId',
+  path: '/artworks/$artworkId',
   getParentRoute: () => LayoutRoute,
 } as any)
 const LayoutAlbumsAlbumIdRoute = LayoutAlbumsAlbumIdRouteImport.update({
@@ -63,6 +82,12 @@ const LayoutAlbumsAlbumIdRoute = LayoutAlbumsAlbumIdRouteImport.update({
   path: '/albums/$albumId',
   getParentRoute: () => LayoutRoute,
 } as any)
+const LayoutArtworksLibraryArtworkIdRoute =
+  LayoutArtworksLibraryArtworkIdRouteImport.update({
+    id: '/artworks/library/$artworkId',
+    path: '/artworks/library/$artworkId',
+    getParentRoute: () => LayoutRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof LayoutIndexRoute
@@ -72,7 +97,11 @@ export interface FileRoutesByFullPath {
   '/avatar-generation': typeof LayoutAvatarGenerationRoute
   '/settings': typeof LayoutSettingsRoute
   '/albums/$albumId': typeof LayoutAlbumsAlbumIdRoute
+  '/artworks/$artworkId': typeof LayoutArtworksArtworkIdRoute
+  '/artworks/new': typeof LayoutArtworksNewRoute
   '/albums/': typeof LayoutAlbumsIndexRoute
+  '/artworks/': typeof LayoutArtworksIndexRoute
+  '/artworks/library/$artworkId': typeof LayoutArtworksLibraryArtworkIdRoute
 }
 export interface FileRoutesByTo {
   '/sign-in': typeof SignInRoute
@@ -82,7 +111,11 @@ export interface FileRoutesByTo {
   '/settings': typeof LayoutSettingsRoute
   '/': typeof LayoutIndexRoute
   '/albums/$albumId': typeof LayoutAlbumsAlbumIdRoute
+  '/artworks/$artworkId': typeof LayoutArtworksArtworkIdRoute
+  '/artworks/new': typeof LayoutArtworksNewRoute
   '/albums': typeof LayoutAlbumsIndexRoute
+  '/artworks': typeof LayoutArtworksIndexRoute
+  '/artworks/library/$artworkId': typeof LayoutArtworksLibraryArtworkIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -94,7 +127,11 @@ export interface FileRoutesById {
   '/_layout/settings': typeof LayoutSettingsRoute
   '/_layout/': typeof LayoutIndexRoute
   '/_layout/albums/$albumId': typeof LayoutAlbumsAlbumIdRoute
+  '/_layout/artworks/$artworkId': typeof LayoutArtworksArtworkIdRoute
+  '/_layout/artworks/new': typeof LayoutArtworksNewRoute
   '/_layout/albums/': typeof LayoutAlbumsIndexRoute
+  '/_layout/artworks/': typeof LayoutArtworksIndexRoute
+  '/_layout/artworks/library/$artworkId': typeof LayoutArtworksLibraryArtworkIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -106,7 +143,11 @@ export interface FileRouteTypes {
     | '/avatar-generation'
     | '/settings'
     | '/albums/$albumId'
+    | '/artworks/$artworkId'
+    | '/artworks/new'
     | '/albums/'
+    | '/artworks/'
+    | '/artworks/library/$artworkId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/sign-in'
@@ -116,7 +157,11 @@ export interface FileRouteTypes {
     | '/settings'
     | '/'
     | '/albums/$albumId'
+    | '/artworks/$artworkId'
+    | '/artworks/new'
     | '/albums'
+    | '/artworks'
+    | '/artworks/library/$artworkId'
   id:
     | '__root__'
     | '/_layout'
@@ -127,7 +172,11 @@ export interface FileRouteTypes {
     | '/_layout/settings'
     | '/_layout/'
     | '/_layout/albums/$albumId'
+    | '/_layout/artworks/$artworkId'
+    | '/_layout/artworks/new'
     | '/_layout/albums/'
+    | '/_layout/artworks/'
+    | '/_layout/artworks/library/$artworkId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -187,6 +236,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutAboutRouteImport
       parentRoute: typeof LayoutRoute
     }
+    '/_layout/artworks/': {
+      id: '/_layout/artworks/'
+      path: '/artworks'
+      fullPath: '/artworks/'
+      preLoaderRoute: typeof LayoutArtworksIndexRouteImport
+      parentRoute: typeof LayoutRoute
+    }
     '/_layout/albums/': {
       id: '/_layout/albums/'
       path: '/albums'
@@ -194,11 +250,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutAlbumsIndexRouteImport
       parentRoute: typeof LayoutRoute
     }
+    '/_layout/artworks/new': {
+      id: '/_layout/artworks/new'
+      path: '/artworks/new'
+      fullPath: '/artworks/new'
+      preLoaderRoute: typeof LayoutArtworksNewRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/artworks/$artworkId': {
+      id: '/_layout/artworks/$artworkId'
+      path: '/artworks/$artworkId'
+      fullPath: '/artworks/$artworkId'
+      preLoaderRoute: typeof LayoutArtworksArtworkIdRouteImport
+      parentRoute: typeof LayoutRoute
+    }
     '/_layout/albums/$albumId': {
       id: '/_layout/albums/$albumId'
       path: '/albums/$albumId'
       fullPath: '/albums/$albumId'
       preLoaderRoute: typeof LayoutAlbumsAlbumIdRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/artworks/library/$artworkId': {
+      id: '/_layout/artworks/library/$artworkId'
+      path: '/artworks/library/$artworkId'
+      fullPath: '/artworks/library/$artworkId'
+      preLoaderRoute: typeof LayoutArtworksLibraryArtworkIdRouteImport
       parentRoute: typeof LayoutRoute
     }
   }
@@ -210,7 +287,11 @@ interface LayoutRouteChildren {
   LayoutSettingsRoute: typeof LayoutSettingsRoute
   LayoutIndexRoute: typeof LayoutIndexRoute
   LayoutAlbumsAlbumIdRoute: typeof LayoutAlbumsAlbumIdRoute
+  LayoutArtworksArtworkIdRoute: typeof LayoutArtworksArtworkIdRoute
+  LayoutArtworksNewRoute: typeof LayoutArtworksNewRoute
   LayoutAlbumsIndexRoute: typeof LayoutAlbumsIndexRoute
+  LayoutArtworksIndexRoute: typeof LayoutArtworksIndexRoute
+  LayoutArtworksLibraryArtworkIdRoute: typeof LayoutArtworksLibraryArtworkIdRoute
 }
 
 const LayoutRouteChildren: LayoutRouteChildren = {
@@ -219,7 +300,11 @@ const LayoutRouteChildren: LayoutRouteChildren = {
   LayoutSettingsRoute: LayoutSettingsRoute,
   LayoutIndexRoute: LayoutIndexRoute,
   LayoutAlbumsAlbumIdRoute: LayoutAlbumsAlbumIdRoute,
+  LayoutArtworksArtworkIdRoute: LayoutArtworksArtworkIdRoute,
+  LayoutArtworksNewRoute: LayoutArtworksNewRoute,
   LayoutAlbumsIndexRoute: LayoutAlbumsIndexRoute,
+  LayoutArtworksIndexRoute: LayoutArtworksIndexRoute,
+  LayoutArtworksLibraryArtworkIdRoute: LayoutArtworksLibraryArtworkIdRoute,
 }
 
 const LayoutRouteWithChildren =

@@ -8,6 +8,7 @@ import InfoIcon from '@mui/icons-material/InfoOutlined';
 
 import { useAppSelector } from '@/store/hooks';
 import { selectAuthUser } from '@/store/auth/authSelectors';
+import { ArtworksIcon } from '@ui/icons';
 
 const TabAnchor = styled('a')(({ theme }) => ({
   display: 'flex',
@@ -40,6 +41,11 @@ export default function NavTabs({ placement }: Readonly<NavTabsProps>) {
 
   const tabs = [
     { label: 'Avatars', icon: AccountBoxIcon, link: linkOptions({ to: '/' }) },
+    {
+      label: 'Artworks',
+      icon: ArtworksIcon,
+      link: linkOptions({ to: '/artworks' }),
+    },
     {
       label: 'Library',
       icon: PhotoLibraryIcon,
