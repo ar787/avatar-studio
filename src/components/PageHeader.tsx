@@ -1,34 +1,42 @@
+import type { ReactNode } from 'react';
 import { useRouter } from '@tanstack/react-router';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
-import Button from '@/ui/components/Button';
+import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
+
+import GlassIconButton from '@ui/components/GlassIconButton';
 
 type PageHeaderProps = {
   title: string;
+  showsBack?: boolean;
+  action?: ReactNode;
 };
 
-export function PageHeader({ title }: Readonly<PageHeaderProps>) {
+export function PageHeader({
+  title,
+  showsBack = false,
+  action,
+}: Readonly<PageHeaderProps>) {
   const router = useRouter();
 
   return (
-    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 3 }}>
-      <Button
-        variant="text"
-        onClick={() => router.history.back()}
-        aria-label="Go back"
-        startIcon={<ArrowBackIcon />}
-        sx={(theme) => ({
-          color: '#fff',
-          '&:hover': {
-            backgroundColor: theme.palette.customAction.menuHover,
-          },
-        })}
+    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 2.5 }}>
+      {showsBack && (
+        <GlassIconButton
+          size="small"
+          aria-label="Go back"
+          onClick={() => router.history.back()}
+        >
+          <ChevronLeftIcon />
+        </GlassIconButton>
+      )}
+      <Typography
+        variant="h1"
+        sx={{ minWidth: 0, overflowWrap: 'anywhere', textWrap: 'balance' }}
       >
-        <Typography variant="h5" fontWeight="bold">
-          {title}
-        </Typography>
-      </Button>
+        {title}
+      </Typography>
+      {action}
     </Box>
   );
 }

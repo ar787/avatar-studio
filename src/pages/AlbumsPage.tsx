@@ -1,8 +1,8 @@
-import { Grid } from '@mui/material';
-import Box from '@mui/material/Box';
-
 import Albums from '@/components/Album/Albums';
 import AlbumCreation from '@/components/Album/AlbumCreation';
+import AvatarGrid from '@/components/AvatarGrid';
+import LoadErrorState from '@/components/LoadErrorState';
+import LoadingIndicator from '@/components/LoadingIndicator';
 import { PageHeader } from '@/components/PageHeader';
 import { useNotification } from '@/hooks';
 import {
@@ -13,7 +13,7 @@ import {
 } from '@/hooks/queries/albums';
 
 function AlbumsPage() {
-  const { albums, isLoading } = useAlbums();
+  const { albums, isLoading, error, refetch } = useAlbums();
   const { create } = useCreateAlbum();
   const { rename } = useRenameAlbum();
   const { remove } = useDeleteAlbum();
@@ -50,24 +50,29 @@ function AlbumsPage() {
   };
 
   return (
-    <Box sx={{ paddingTop: 5 }}>
+    <>
       <PageHeader title="Albums" />
 
-      {isLoading ? (
-        <Box sx={{ p: 2 }}>Loading albums...</Box>
-      ) : (
-        <Grid container spacing={2}>
-          <Grid>
-            <AlbumCreation onCreate={handleOnCreate} />
-          </Grid>
+      {isLoading && <LoadingIndicator />}
+
+      {error && (
+        <LoadErrorState
+          title="Can't load your albums"
+          onRetry={() => refetch()}
+        />
+      )}
+
+      {!isLoading && !error && (
+        <AvatarGrid>
+          <AlbumCreation onCreate={handleOnCreate} />
           <Albums
             albums={albums}
             onRename={handleRename}
             onDelete={handleDelete}
           />
-        </Grid>
+        </AvatarGrid>
       )}
-    </Box>
+    </>
   );
 }
 export default AlbumsPage;

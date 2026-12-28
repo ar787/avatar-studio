@@ -1,0 +1,142 @@
+import { useState } from 'react';
+import Box from '@mui/material/Box';
+import Stack from '@mui/material/Stack';
+import Typography from '@mui/material/Typography';
+import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
+import CasinoIcon from '@mui/icons-material/CasinoOutlined';
+
+import Button from '@ui/components/Button';
+import Chip from '@ui/components/Chip';
+import type { AvatarDescription, AvatarStyle } from '@/types/avatar';
+import DescriptionField from './DescriptionField';
+import GenerateLabel from './GenerateLabel';
+import { AVATAR_STYLES, SURPRISE_IDEAS } from './styles';
+
+const PROMPT_MIN_LENGTH = 3;
+const PROMPT_MAX_LENGTH = 500;
+
+type CreateAvatarCardProps = {
+  isGuest: boolean;
+  isOutOfCredits: boolean;
+  isGenerating: boolean;
+  isBlocked: boolean;
+  onPromptChange: () => void;
+  onGenerate: (description: AvatarDescription) => void;
+};
+
+export default function CreateAvatarCard({
+  isGuest,
+  isOutOfCredits,
+  isGenerating,
+  isBlocked,
+  onPromptChange,
+  onGenerate,
+}: Readonly<CreateAvatarCardProps>) {
+  const [prompt, setPrompt] = useState('');
+  const [style, setStyle] = useState<AvatarStyle>('oilPainting');
+  const [nextIdea, setNextIdea] = useState(0);
+
+  const { length } = prompt.trim();
+  const isValid = length >= PROMPT_MIN_LENGTH && length <= PROMPT_MAX_LENGTH;
+  const canGenerate = isValid && !isGenerating && !isOutOfCredits;
+  const isEnabled = isGuest || canGenerate;
+
+  const handlePromptChange = (value: string) => {
+    setPrompt(value);
+    onPromptChange();
+  };
+
+  const handleSurprise = () => {
+    const idea = SURPRISE_IDEAS[nextIdea % SURPRISE_IDEAS.length];
+    setNextIdea(nextIdea + 1);
+    handlePromptChange(idea.prompt);
+    setStyle(idea.style);
+  };
+
+  return (
+    <Stack spacing={2}>
+      <Box>
+        <Typography
+          variant="h3"
+          component="h2"
+          sx={{ display: 'flex', alignItems: 'center', gap: 1 }}
+        >
+          <AutoAwesomeIcon sx={{ fontSize: 22, color: 'primary.light' }} />
+          Create your own
+        </Typography>
+        <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+          Describe it, pick a style, get an avatar in seconds.
+        </Typography>
+      </Box>
+
+      <Box>
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            mb: 0.5,
+          }}
+        >
+          <Typography variant="caption" color="text.secondary">
+            Describe your avatar
+          </Typography>
+          <Button
+            variant="text"
+            size="small"
+            startIcon={<CasinoIcon />}
+            onClick={handleSurprise}
+            sx={{ mr: -1.25, px: 1.25 }}
+          >
+            Surprise me
+          </Button>
+        </Box>
+        <DescriptionField
+          value={prompt}
+          maxLength={PROMPT_MAX_LENGTH}
+          isBlocked={isBlocked}
+          onChange={handlePromptChange}
+        />
+      </Box>
+
+      <Box>
+        <Typography variant="caption" color="text.secondary">
+          Style
+        </Typography>
+        <Box
+          role="group"
+          aria-label="Style"
+          sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mt: 1 }}
+        >
+          {AVATAR_STYLES.map(({ value, label }) => (
+            <Chip
+              key={value}
+              label={label}
+              selected={value === style}
+              onClick={() => setStyle(value)}
+            />
+          ))}
+        </Box>
+      </Box>
+
+      <Button
+        size="large"
+        fullWidth
+        disabled={!isEnabled}
+        onClick={() => onGenerate({ prompt: prompt.trim(), style })}
+      >
+        {isGuest ? (
+          'Sign in to generate'
+        ) : (
+          <GenerateLabel text={isGenerating ? 'Creating' : 'Generate'} />
+        )}
+      </Button>
+
+      {isOutOfCredits && (
+        <Typography variant="body2" color="text.secondary" textAlign="center">
+          You've used all your credits.
+        </Typography>
+      )}
+    </Stack>
+  );
+}

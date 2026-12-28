@@ -77,7 +77,7 @@ export default function AlbumChooseDialog({
       maxWidth="xs"
     >
       <DialogTitle>Add to album</DialogTitle>
-      <DialogContent sx={{ pt: 2 }}>
+      <DialogContent>
         <DialogContentText>Pick where to save this avatar</DialogContentText>
         {albumsLoading ? (
           <Box sx={{ py: 3, textAlign: 'center' }}>
@@ -92,27 +92,24 @@ export default function AlbumChooseDialog({
               setSelectedValue(event.target.value);
             }}
           >
-            <List>
+            <List sx={{ pb: 0 }}>
               {albums.map((album) => {
                 const isSelected = selectedValue === album.id;
                 return (
-                  <ListItem key={album.id}>
+                  <ListItem key={album.id} disablePadding sx={{ mb: 1 }}>
                     <ListItemButton
                       selected={isSelected}
                       role={undefined}
                       onClick={() => setSelectedValue(album.id)}
                       disableRipple
-                      sx={(theme) => ({
-                        borderRadius: 2,
-                        border: `1px solid transparent`,
-                        transition: 'border 0.5s',
-                        '&:hover': {
-                          backgroundColor: theme.palette.customAction.menuHover,
-                        },
-                        '&.Mui-selected': {
-                          border: `1px solid ${theme.palette.primary.light}`,
-                        },
-                      })}
+                      sx={{
+                        py: 0.5,
+                        pr: 0.5,
+                        borderRadius: '14px',
+                        border: '1px solid transparent',
+                        backgroundColor: 'surface.elevated',
+                        '&.Mui-selected': { borderColor: 'primary.main' },
+                      }}
                     >
                       <ListItemText>{album.name}</ListItemText>
                       <Radio

@@ -1,11 +1,17 @@
 import type { Timestamp } from 'firebase/firestore';
 
 export type AvatarStyle =
-  | 'anime'
-  | 'simpsons'
-  | 'soviet'
   | 'oilPainting'
-  | 'none';
+  | 'anime'
+  | 'toon'
+  | 'pixel'
+  | 'darkFantasy'
+  | 'neon';
+
+export type AvatarDescription = {
+  prompt: string;
+  style: AvatarStyle;
+};
 
 type FirebaseStorageUrl = `https://firebasestorage.googleapis.com${string}`;
 

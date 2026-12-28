@@ -1,70 +1,95 @@
-import Box from '@mui/material/Box';
-import FolderOpenIcon from '@mui/icons-material/FolderOpen';
 import { useState } from 'react';
 import { useParams } from '@tanstack/react-router';
-import { downloadAvatarFromAlbum } from '@/services/api/download.api';
+import DeleteIcon from '@mui/icons-material/DeleteOutlined';
+import EditIcon from '@mui/icons-material/EditOutlined';
+import PhotoAlbumIcon from '@mui/icons-material/PhotoAlbumOutlined';
 
-import type { AvatarType } from '@/types/avatar';
-import { Grid, type GridBaseProps } from '@mui/material';
-import Button from '@/ui/components/Button';
+import { downloadAvatarFromAlbum } from '@/services/api/download.api';
 import AlbumRenameDialog from '@/components/Album/AlbumRenameDialog';
+import AvatarGrid from '@/components/AvatarGrid';
+import AvatarTile from '@/components/AvatarTile';
+import EmptyState from '@/components/EmptyState';
+import LoadErrorState from '@/components/LoadErrorState';
+import LoadingIndicator from '@/components/LoadingIndicator';
+import { PageHeader } from '@/components/PageHeader';
+import GlassIconButton from '@ui/components/GlassIconButton';
 import { useNotification } from '@/hooks';
-import AvatarActionCard from '@/components/AvatarActionCard';
 import {
   useAlbum,
   useRenameAlbum,
   useDeleteAvatarFromAlbum,
 } from '@/hooks/queries/albums';
 
-const size: GridBaseProps['size'] = { xs: 4, md: 4, lg: 2 };
-
 export default function AlbumPage() {
   const { albumId } = useParams({ from: '/_layout/albums/$albumId' });
-  const { album } = useAlbum(albumId);
+  const { album, isLoading, error, refetch } = useAlbum(albumId);
   const { rename } = useRenameAlbum();
   const { removeAvatar } = useDeleteAvatarFromAlbum(albumId);
   const [openRename, setOpenRename] = useState(false);
   const notify = useNotification();
 
   return (
-    <Box sx={{ paddingTop: 5 }}>
-      <Button
-        variant="text"
-        startIcon={<FolderOpenIcon />}
-        size="small"
-        sx={{
-          fontSize: 20,
-          '& > .MuiButton-startIcon>*:nth-of-type(1)': {
-            fontSize: 25,
-          },
-        }}
-        onClick={() => setOpenRename(true)}
-      >
-        {album?.albumMetadata.name}
-      </Button>
-      <Grid container spacing={2} sx={{ mt: 4 }}>
-        {album?.avatars.map((avatar) => {
-          const newAvatar: AvatarType = {
-            imageUrl: avatar.url as AvatarType['imageUrl'],
-            name: 'avatar name',
-            createdAt: avatar.createdAt as unknown as AvatarType['createdAt'],
-          };
-          return (
-            <Grid key={avatar.id} size={size}>
-              <AvatarActionCard
-                name={newAvatar.name}
-                src={newAvatar.imageUrl}
-                avatarId={avatar.avatarId}
-                adjustments={avatar.adjustments}
-                preset={avatar.preset}
-                albumId={albumId}
-                onDelete={() => removeAvatar(avatar.id)}
-                onDownload={() => downloadAvatarFromAlbum(albumId, avatar.id)}
-              />
-            </Grid>
-          );
-        })}
-      </Grid>
+    <>
+      <PageHeader
+        title={album?.albumMetadata.name ?? ''}
+        showsBack
+        action={
+          album && (
+            <GlassIconButton
+              size="small"
+              aria-label="Rename album"
+              onClick={() => setOpenRename(true)}
+            >
+              <EditIcon fontSize="small" />
+            </GlassIconButton>
+          )
+        }
+      />
+
+      {isLoading && <LoadingIndicator />}
+
+      {error && (
+        <LoadErrorState
+          title="Can't load the album"
+          onRetry={() => refetch()}
+        />
+      )}
+
+      {album?.avatars.length === 0 && (
+        <EmptyState
+          icon={
+            <PhotoAlbumIcon sx={{ fontSize: 44, color: 'text.secondary' }} />
+          }
+          title="This album is empty"
+          description="Add avatars to it from your library."
+        />
+      )}
+
+      <AvatarGrid>
+        {album?.avatars.map((avatar) => (
+          <AvatarTile
+            key={avatar.id}
+            avatarId={avatar.avatarId}
+            albumId={albumId}
+            src={avatar.url}
+            name="avatar name"
+            prompt={avatar.prompt}
+            adjustments={avatar.adjustments}
+            preset={avatar.preset}
+            onDownload={() => downloadAvatarFromAlbum(albumId, avatar.id)}
+            extraAction={
+              <GlassIconButton
+                size="small"
+                aria-label="Delete avatar"
+                onClick={() => removeAvatar(avatar.id)}
+              >
+                <DeleteIcon fontSize="small" />
+              </GlassIconButton>
+            }
+          />
+        ))}
+      </AvatarGrid>
+
       <AlbumRenameDialog
         key={openRename ? 1 : 0}
         open={openRename}
@@ -76,6 +101,6 @@ export default function AlbumPage() {
           setOpenRename(false);
         }}
       />
-    </Box>
+    </>
   );
 }

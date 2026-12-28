@@ -7,12 +7,12 @@ import MenuItem from '@mui/material/MenuItem';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import CircularProgress from '@mui/material/CircularProgress';
-import Login from '@mui/icons-material/Login';
-import Logout from '@mui/icons-material/Logout';
+import Login from '@mui/icons-material/LoginOutlined';
+import Logout from '@mui/icons-material/LogoutOutlined';
 import Divider from '@mui/material/Divider';
 
 import type { UserProfile } from '@/types/userProfile';
-import Settings from '@mui/icons-material/Settings';
+import Settings from '@mui/icons-material/SettingsOutlined';
 import { useNavigate } from '@tanstack/react-router';
 
 type AccountMenuProps = {
@@ -43,11 +43,13 @@ export const AccountMenu = ({
       open={Boolean(anchorEl)}
       onClose={onClose}
       slotProps={slotProps}
+      anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
+      transformOrigin={{ horizontal: 'right', vertical: 'top' }}
     >
-      <Box sx={{ p: 2, display: 'flex', alignItems: 'center', gap: 2 }}>
+      <Box sx={{ p: 1.5, display: 'flex', alignItems: 'center', gap: 2 }}>
         <Avatar src={profile?.picture} />
         <Box>
-          <Typography variant="body2" fontWeight="bold">
+          <Typography variant="subtitle2">
             {isAuthenticated ? profile?.displayName : 'Guest'}
           </Typography>
           <Typography variant="caption" color="text.secondary">
@@ -83,7 +85,7 @@ export const AccountMenu = ({
         </Box>
       ) : (
         <MenuItem onClick={onSignIn}>
-          <ListItemIcon color="inherit">
+          <ListItemIcon>
             <Login />
           </ListItemIcon>
           <ListItemText primary="Sign In" />

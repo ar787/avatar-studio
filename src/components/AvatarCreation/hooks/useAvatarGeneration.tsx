@@ -1,43 +1,42 @@
 import { useState } from 'react';
 import { useNavigate } from '@tanstack/react-router';
 import { useNotification } from '@/hooks';
-import type { AvatarStyle } from '@/types/avatar';
+import type { AvatarDescription } from '@/types/avatar';
 import { useAppSelector } from '@/store/hooks';
 import { selectIsAuthenticated } from '@/store/auth/authSelectors';
 import { useGenerateAvatar } from '@/hooks/queries/avatars';
-import { useProgress } from './useProgress';
+import { ContentPolicyError } from '@/services/api/avatar.api';
 
 export function useAvatarGeneration() {
-  const [previews, setPreviews] = useState<string[]>([]);
+  const [isBlocked, setIsBlocked] = useState(false);
   const navigate = useNavigate();
-  const { progress, start, complete, fail } = useProgress();
   const notify = useNotification();
   const isAuthenticated = useAppSelector(selectIsAuthenticated);
-  const { generate, isPending: loading } = useGenerateAvatar();
+  const { generate } = useGenerateAvatar();
 
-  async function onGenerate(value: string, style: AvatarStyle) {
+  async function onGenerate(description: AvatarDescription) {
     if (!isAuthenticated) {
-      navigate({ to: '/sign-in', replace: true });
+      navigate({ to: '/sign-in' });
       return;
     }
 
-    start();
-    notify.info('Generating avatar. This may take a moment...');
+    setIsBlocked(false);
 
     try {
-      const { data } = await generate({ prompt: value, style });
-      setPreviews((prev) => [...prev, ...(data?.generatedAvatarUrls ?? [])]);
-      complete();
-      notify.success('Avatar generated successfully!');
+      await generate(description);
+      notify.success('Your avatar is ready.');
     } catch (error) {
+      if (error instanceof ContentPolicyError) {
+        setIsBlocked(true);
+        return;
+      }
       let message = 'Something went wrong. Please try again later.';
       if (error instanceof Error && error.message === 'Insufficient credits.') {
         message = 'You have insufficient credits.';
       }
       notify.error(message);
-      fail();
     }
   }
 
-  return { loading, previews, progress, onGenerate };
+  return { isBlocked, clearBlocked: () => setIsBlocked(false), onGenerate };
 }

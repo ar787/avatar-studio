@@ -4,3 +4,7 @@ export const queryKeys = {
   avatars: () => ['avatars'] as const,
   generatedAvatars: () => ['generated-avatars'] as const,
 };
+
+export const mutationKeys = {
+  generateAvatar: () => ['generate-avatar'] as const,
+};

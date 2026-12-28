@@ -5,7 +5,13 @@ import { StyledTextField } from './TextField.styles';
 export type TextFieldProps = MuiTextFieldProps;
 
 export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
-  (props, ref) => {
-    return <StyledTextField ref={ref} {...props} />;
+  ({ slotProps, ...props }, ref) => {
+    return (
+      <StyledTextField
+        ref={ref}
+        slotProps={{ ...slotProps, inputLabel: { shrink: true } }}
+        {...props}
+      />
+    );
   },
 );

@@ -49,6 +49,8 @@ export default function ProfileForm({
       />
       <TextField label="Email" disabled value={values.email} />
       <Button
+        size="large"
+        fullWidth
         loading={loading}
         disabled={loading || isPristine}
         onClick={onHandleSubmit}
