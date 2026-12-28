@@ -21,7 +21,11 @@ export const useSignOut = ({
     try {
       setLoading(true);
       await signOut();
-      navigate({ to: '/sign-in', replace: true });
+      navigate({
+        to: '/sign-in',
+        replace: true,
+        state: { hasSignedOut: true },
+      });
       router.update({
         context: { auth: undefined!, notification: undefined! },
       });

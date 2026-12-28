@@ -42,7 +42,7 @@ export default function AccountPopover({
     },
   });
   const handleSingIn = () => {
-    navigate({ to: '/sign-in', replace: true });
+    navigate({ to: '/sign-in' });
   };
 
   const handleOpen = (event: React.MouseEvent<HTMLElement>) => {

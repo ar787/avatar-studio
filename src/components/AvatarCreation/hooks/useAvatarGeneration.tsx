@@ -16,7 +16,7 @@ export function useAvatarGeneration() {
 
   async function onGenerate(description: AvatarDescription) {
     if (!isAuthenticated) {
-      navigate({ to: '/sign-in', replace: true });
+      navigate({ to: '/sign-in' });
       return;
     }
 

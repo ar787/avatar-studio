@@ -18,6 +18,7 @@ declare module '@tanstack/react-router' {
   }
   interface HistoryState {
     prompt?: string;
+    hasSignedOut?: boolean;
   }
   interface SearchSchema {
     userId?: string;

@@ -3,7 +3,16 @@ import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { Link } from '@tanstack/react-router';
+import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
+import {
+  Link,
+  useCanGoBack,
+  useLocation,
+  useNavigate,
+  useRouter,
+} from '@tanstack/react-router';
+
+import GlassIconButton from '@ui/components/GlassIconButton';
 
 type AuthLayoutProps = {
   children: React.ReactNode;
@@ -17,10 +26,26 @@ export default function AuthLayout({
   footer,
   children,
 }: Readonly<AuthLayoutProps>) {
+  const router = useRouter();
+  const navigate = useNavigate();
+  const canGoBack = useCanGoBack();
+  const hasSignedOut = useLocation({
+    select: ({ state }) => state.hasSignedOut === true,
+  });
+
+  const handleBack = () => {
+    if (canGoBack && !hasSignedOut) {
+      router.history.back();
+      return;
+    }
+    navigate({ to: '/', replace: true });
+  };
+
   return (
     <Box
       component="main"
       sx={{
+        position: 'relative',
         minHeight: '100dvh',
         display: 'flex',
         flexDirection: 'column',
@@ -31,6 +56,17 @@ export default function AuthLayout({
         py: 4,
       }}
     >
+      <GlassIconButton
+        aria-label="Go back"
+        onClick={handleBack}
+        sx={{
+          position: 'absolute',
+          top: 'calc(12px + env(safe-area-inset-top))',
+          left: { xs: 16, sm: 24 },
+        }}
+      >
+        <ChevronLeftIcon />
+      </GlassIconButton>
       <Stack alignItems="center" spacing={2}>
         <Link to="/" aria-label="MyProfileAvatar" style={{ lineHeight: 0 }}>
           <img src="/app-icon.png" alt="" width={72} height={72} />
