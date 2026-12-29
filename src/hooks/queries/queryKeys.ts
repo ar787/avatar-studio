@@ -6,7 +6,7 @@ export const queryKeys = {
   artworks: () => ['artworks'] as const,
   artworkSettings: () => ['artwork-settings'] as const,
   ownArtworks: () => ['own-artworks'] as const,
-  creditPacks: (userId?: string) => ['credit-packs', userId] as const,
+  creditPacks: ['credit-packs'] as const,
 };
 
 export const mutationKeys = {
