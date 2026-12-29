@@ -173,6 +173,32 @@ test.describe('Artwork downloads', () => {
   });
 });
 
+test.describe('When a download stops the other requests of its page, as in Safari', () => {
+  test.beforeEach(({ page }) =>
+    page.addInitScript(() => {
+      addEventListener('click', ({ target }) => {
+        if ((target as Element).matches('a[download]')) stop();
+      });
+    }),
+  );
+
+  test('a visitor saves both files of an artwork', async ({ page, server }) => {
+    server.slowFile = 'main.gif';
+    await page.goto('/artworks/horned-knight');
+
+    const downloads = await saveFiles(
+      page,
+      () => page.getByRole('button', { name: 'Download both files' }).click(),
+      2,
+    );
+
+    expect(await contentByName(downloads)).toEqual({
+      'horned-knight-main.gif': FILES.mainPiece,
+      'horned-knight-side.gif': FILES.sidePiece,
+    });
+  });
+});
+
 test.describe('While the browser asks to allow downloads', () => {
   test.beforeEach(({ page }) => page.clock.install());
 

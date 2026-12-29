@@ -1,3 +1,4 @@
+import { setTimeout as wait } from 'node:timers/promises';
 import type { BrowserContext, Route } from '@playwright/test';
 
 const STORAGE_URL =
@@ -148,6 +149,7 @@ const makeToken = () => {
 export class TestServer {
   allowsStorageRequests = true;
   failsDownloads = false;
+  slowFile = '';
   private readonly token = makeToken();
 
   async start(context: BrowserContext) {
@@ -213,6 +215,7 @@ export class TestServer {
 
     if (!(name in storageFiles)) return route.abort();
     if (isPageRequest && !this.allowsStorageRequests) return route.abort();
+    if (name === this.slowFile) await wait(500);
 
     return route.fulfill({
       ...storageFiles[name],
