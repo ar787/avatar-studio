@@ -14,6 +14,7 @@ import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as LayoutRouteImport } from './routes/_layout'
 import { Route as LayoutIndexRouteImport } from './routes/_layout/index'
 import { Route as LayoutSettingsRouteImport } from './routes/_layout/settings'
+import { Route as LayoutCreditsRouteImport } from './routes/_layout/credits'
 import { Route as LayoutAvatarGenerationRouteImport } from './routes/_layout/avatar-generation'
 import { Route as LayoutAboutRouteImport } from './routes/_layout/about'
 import { Route as LayoutArtworksIndexRouteImport } from './routes/_layout/artworks/index'
@@ -45,6 +46,11 @@ const LayoutIndexRoute = LayoutIndexRouteImport.update({
 const LayoutSettingsRoute = LayoutSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutCreditsRoute = LayoutCreditsRouteImport.update({
+  id: '/credits',
+  path: '/credits',
   getParentRoute: () => LayoutRoute,
 } as any)
 const LayoutAvatarGenerationRoute = LayoutAvatarGenerationRouteImport.update({
@@ -95,6 +101,7 @@ export interface FileRoutesByFullPath {
   '/sign-up': typeof SignUpRoute
   '/about': typeof LayoutAboutRoute
   '/avatar-generation': typeof LayoutAvatarGenerationRoute
+  '/credits': typeof LayoutCreditsRoute
   '/settings': typeof LayoutSettingsRoute
   '/albums/$albumId': typeof LayoutAlbumsAlbumIdRoute
   '/artworks/$artworkId': typeof LayoutArtworksArtworkIdRoute
@@ -108,6 +115,7 @@ export interface FileRoutesByTo {
   '/sign-up': typeof SignUpRoute
   '/about': typeof LayoutAboutRoute
   '/avatar-generation': typeof LayoutAvatarGenerationRoute
+  '/credits': typeof LayoutCreditsRoute
   '/settings': typeof LayoutSettingsRoute
   '/': typeof LayoutIndexRoute
   '/albums/$albumId': typeof LayoutAlbumsAlbumIdRoute
@@ -124,6 +132,7 @@ export interface FileRoutesById {
   '/sign-up': typeof SignUpRoute
   '/_layout/about': typeof LayoutAboutRoute
   '/_layout/avatar-generation': typeof LayoutAvatarGenerationRoute
+  '/_layout/credits': typeof LayoutCreditsRoute
   '/_layout/settings': typeof LayoutSettingsRoute
   '/_layout/': typeof LayoutIndexRoute
   '/_layout/albums/$albumId': typeof LayoutAlbumsAlbumIdRoute
@@ -141,6 +150,7 @@ export interface FileRouteTypes {
     | '/sign-up'
     | '/about'
     | '/avatar-generation'
+    | '/credits'
     | '/settings'
     | '/albums/$albumId'
     | '/artworks/$artworkId'
@@ -154,6 +164,7 @@ export interface FileRouteTypes {
     | '/sign-up'
     | '/about'
     | '/avatar-generation'
+    | '/credits'
     | '/settings'
     | '/'
     | '/albums/$albumId'
@@ -169,6 +180,7 @@ export interface FileRouteTypes {
     | '/sign-up'
     | '/_layout/about'
     | '/_layout/avatar-generation'
+    | '/_layout/credits'
     | '/_layout/settings'
     | '/_layout/'
     | '/_layout/albums/$albumId'
@@ -220,6 +232,13 @@ declare module '@tanstack/react-router' {
       path: '/settings'
       fullPath: '/settings'
       preLoaderRoute: typeof LayoutSettingsRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/credits': {
+      id: '/_layout/credits'
+      path: '/credits'
+      fullPath: '/credits'
+      preLoaderRoute: typeof LayoutCreditsRouteImport
       parentRoute: typeof LayoutRoute
     }
     '/_layout/avatar-generation': {
@@ -284,6 +303,7 @@ declare module '@tanstack/react-router' {
 interface LayoutRouteChildren {
   LayoutAboutRoute: typeof LayoutAboutRoute
   LayoutAvatarGenerationRoute: typeof LayoutAvatarGenerationRoute
+  LayoutCreditsRoute: typeof LayoutCreditsRoute
   LayoutSettingsRoute: typeof LayoutSettingsRoute
   LayoutIndexRoute: typeof LayoutIndexRoute
   LayoutAlbumsAlbumIdRoute: typeof LayoutAlbumsAlbumIdRoute
@@ -297,6 +317,7 @@ interface LayoutRouteChildren {
 const LayoutRouteChildren: LayoutRouteChildren = {
   LayoutAboutRoute: LayoutAboutRoute,
   LayoutAvatarGenerationRoute: LayoutAvatarGenerationRoute,
+  LayoutCreditsRoute: LayoutCreditsRoute,
   LayoutSettingsRoute: LayoutSettingsRoute,
   LayoutIndexRoute: LayoutIndexRoute,
   LayoutAlbumsAlbumIdRoute: LayoutAlbumsAlbumIdRoute,

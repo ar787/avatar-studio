@@ -7,9 +7,12 @@ import { useAppSelector } from '@/store/hooks';
 import { useAuth } from '@/hooks/useAuth';
 import { selectIsAuthenticated } from '@/store/auth/authSelectors';
 import { selectUserProfile } from '@/store/user/userSelectors';
-import CreditsBadge from '@/components/CreditsBadge';
+import CreditsBadge, { CreditsBadgeLink } from '@/components/CreditsBadge';
 import AccountPopover from '@/components/AccountPopover';
 import NavTabs from '@/components/NavTabs';
+import { isCreditStoreOpen } from '@/services/creditStore';
+
+const Credits = isCreditStoreOpen ? CreditsBadgeLink : CreditsBadge;
 
 export default function HeaderBar() {
   const { logOut } = useAuth();
@@ -67,7 +70,7 @@ export default function HeaderBar() {
             gap: 1,
           }}
         >
-          {isAuthenticated && <CreditsBadge credits={profile?.credits ?? 0} />}
+          {isAuthenticated && <Credits credits={profile?.credits ?? 0} />}
           <AccountPopover
             profile={profile}
             isAuthenticated={isAuthenticated}
