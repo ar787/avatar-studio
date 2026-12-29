@@ -7,7 +7,7 @@ import CheckIcon from '@mui/icons-material/Check';
 import DownloadIcon from '@mui/icons-material/FileDownloadOutlined';
 
 import { useNotification } from '@hooks/useNotification';
-import { getSteamFile } from '@/services/api/artwork.api';
+import { downloadPublicFile } from '@/services/api/download.api';
 import { analytics } from '@/services/firebase';
 import type { SteamPiece, SteamPieceId } from '@/types/artwork';
 import { saveBlob } from '@/utils/saveBlob';
@@ -35,7 +35,7 @@ export default function SteamFiles({
 
   const download = async ({ id, url }: SteamPiece) => {
     try {
-      saveBlob(await getSteamFile(url), `${fileName}-${id}.gif`);
+      saveBlob(await downloadPublicFile(url), `${fileName}-${id}.gif`);
     } catch {
       if (!window.open(url, '_blank')) {
         notify.error('Download failed. Please try again later.');

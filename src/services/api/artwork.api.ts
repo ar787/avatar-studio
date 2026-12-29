@@ -89,13 +89,3 @@ export const createArtwork = async (description: ArtworkDescription) => {
   const result = await response.json();
   return result.data as { artwork: OwnArtwork; remainingCredits: number };
 };
-
-export const getSteamFile = async (url: string) => {
-  const response = await fetch(url);
-
-  if (!response.ok) {
-    throw new Error('Download failed');
-  }
-
-  return response.blob();
-};
