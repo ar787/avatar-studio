@@ -1,0 +1,36 @@
+import Link from '@mui/material/Link';
+import Stack from '@mui/material/Stack';
+
+const links = [
+  { href: '/terms', label: 'Terms' },
+  { href: '/refunds', label: 'Refunds' },
+  { href: '/privacy', label: 'Privacy' },
+  { href: '/support', label: 'Support' },
+];
+
+export default function Footer() {
+  return (
+    <Stack
+      component="footer"
+      direction="row"
+      sx={{
+        justifyContent: 'center',
+        gap: 1,
+        pb: { xs: 'calc(96px + env(safe-area-inset-bottom))', md: 4 },
+      }}
+    >
+      {links.map(({ href, label }) => (
+        <Link
+          key={href}
+          href={href}
+          variant="caption"
+          color="text.secondary"
+          underline="hover"
+          sx={{ p: 1 }}
+        >
+          {label}
+        </Link>
+      ))}
+    </Stack>
+  );
+}

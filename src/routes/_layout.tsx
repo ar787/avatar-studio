@@ -1,6 +1,7 @@
 import { createFileRoute, Outlet } from '@tanstack/react-router';
 import Box from '@mui/material/Box';
 
+import Footer from '@/components/Footer';
 import HeaderBar from '@/components/HeaderBar';
 import NavTabs from '@/components/NavTabs';
 
@@ -19,11 +20,12 @@ function RouteComponent() {
           mx: 'auto',
           px: { xs: 2, sm: 3 },
           pt: { xs: 1.5, md: 4 },
-          pb: { xs: 'calc(104px + env(safe-area-inset-bottom))', md: 8 },
+          pb: { xs: 4, md: 6 },
         }}
       >
         <Outlet />
       </Box>
+      <Footer />
       <Box sx={{ display: { xs: 'block', md: 'none' } }}>
         <NavTabs placement="bottom" />
       </Box>

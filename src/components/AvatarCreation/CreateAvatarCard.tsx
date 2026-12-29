@@ -5,9 +5,13 @@ import Typography from '@mui/material/Typography';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import CasinoIcon from '@mui/icons-material/CasinoOutlined';
 
+import GetCreditsButton from '@/components/Credits/GetCreditsButton';
+import { selectAvatarDraft } from '@/store/avatarDraft/avatarDraftSelectors';
+import { changeAvatarDraft } from '@/store/avatarDraft/avatarDraftSlice';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import type { AvatarDescription } from '@/types/avatar';
 import Button from '@ui/components/Button';
 import Chip from '@ui/components/Chip';
-import type { AvatarDescription, AvatarStyle } from '@/types/avatar';
 import DescriptionField from './DescriptionField';
 import GenerateLabel from './GenerateLabel';
 import { AVATAR_STYLES, SURPRISE_IDEAS } from './styles';
@@ -32,8 +36,8 @@ export default function CreateAvatarCard({
   onPromptChange,
   onGenerate,
 }: Readonly<CreateAvatarCardProps>) {
-  const [prompt, setPrompt] = useState('');
-  const [style, setStyle] = useState<AvatarStyle>('oilPainting');
+  const dispatch = useAppDispatch();
+  const { prompt, style } = useAppSelector(selectAvatarDraft);
   const [nextIdea, setNextIdea] = useState(0);
 
   const { length } = prompt.trim();
@@ -42,15 +46,15 @@ export default function CreateAvatarCard({
   const isEnabled = isGuest || canGenerate;
 
   const handlePromptChange = (value: string) => {
-    setPrompt(value);
+    dispatch(changeAvatarDraft({ prompt: value }));
     onPromptChange();
   };
 
   const handleSurprise = () => {
     const idea = SURPRISE_IDEAS[nextIdea % SURPRISE_IDEAS.length];
     setNextIdea(nextIdea + 1);
-    handlePromptChange(idea.prompt);
-    setStyle(idea.style);
+    dispatch(changeAvatarDraft(idea));
+    onPromptChange();
   };
 
   return (
@@ -119,7 +123,7 @@ export default function CreateAvatarCard({
               key={value}
               label={label}
               selected={value === style}
-              onClick={() => setStyle(value)}
+              onClick={() => dispatch(changeAvatarDraft({ style: value }))}
             />
           ))}
         </Box>
@@ -142,9 +146,12 @@ export default function CreateAvatarCard({
       </Button>
 
       {isOutOfCredits && (
-        <Typography variant="body2" color="text.secondary" textAlign="center">
-          You've used all your credits.
-        </Typography>
+        <Stack spacing={1.5}>
+          <Typography variant="body2" color="text.secondary" textAlign="center">
+            You've used all your credits.
+          </Typography>
+          <GetCreditsButton />
+        </Stack>
       )}
     </Stack>
   );
