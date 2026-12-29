@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "deploy": "npm run build && firebase deploy",
     "preview": "vite preview",
+    "test:ui": "playwright test",
     "prepare": "husky install"
   },
   "dependencies": {
@@ -31,6 +32,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
+    "@playwright/test": "^1.63.0",
     "@tanstack/react-query-devtools": "^5.100.14",
     "@tanstack/router-plugin": "^1.162.9",
     "@types/node": "^24.10.1",

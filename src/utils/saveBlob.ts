@@ -1,10 +1,20 @@
+const CLEAN_UP_DELAY_MS = 10 * 60_000;
+
 export function saveBlob(blob: Blob, fileName: string) {
   const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = fileName;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(url);
+  const frame = document.createElement('iframe');
+  frame.hidden = true;
+  document.body.appendChild(frame);
+
+  const frameDocument = frame.contentDocument ?? document;
+  const link = frameDocument.createElement('a');
+  link.href = url;
+  link.download = fileName;
+  frameDocument.body.appendChild(link);
+  link.click();
+
+  setTimeout(() => {
+    frame.remove();
+    URL.revokeObjectURL(url);
+  }, CLEAN_UP_DELAY_MS);
 }

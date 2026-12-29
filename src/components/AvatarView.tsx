@@ -3,7 +3,7 @@ import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DownloadIcon from '@mui/icons-material/FileDownloadOutlined';
 
-import { getAvatarDownloadBlob } from '@/services/api/download.api';
+import { downloadPublicFile } from '@/services/api/download.api';
 import { analytics } from '@/services/firebase';
 import AvatarPreview from '@/components/AvatarPreview';
 import DialogHeader from '@/components/DialogHeader';
@@ -37,14 +37,16 @@ export default function AvatarView({
 }: Readonly<AvatarViewProps>) {
   const notify = useNotification();
   const { handleDownload, loading } = useFileDownload({
-    onDownload: onDownload ?? (() => getAvatarDownloadBlob(name)),
+    onDownload: onDownload ?? (() => downloadPublicFile(imageUrl)),
     onSuccess: () => {
       logEvent(analytics, 'download_image', {
         image_name: name,
       });
     },
     onError: () => {
-      notify.error('Download failed. Please try again later.');
+      if (onDownload || !window.open(imageUrl, '_blank')) {
+        notify.error('Download failed. Please try again later.');
+      }
     },
   });
 
