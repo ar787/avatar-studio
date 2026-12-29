@@ -30,6 +30,7 @@ export default defineConfig(({ mode }) => {
       rollupOptions: {
         output: {
           manualChunks(id) {
+            if (id.includes('@revenuecat')) return 'purchases';
             if (id.includes('firebase')) return 'firebase';
             if (id.includes('@mui') || id.includes('@emotion')) return 'mui';
             if (id.includes('@tanstack')) return 'tanstack';
