@@ -16,25 +16,19 @@ export type Buyer = {
 
 export const isCreditStoreOpen = Boolean(API_KEY);
 
-const openStore = async (userId?: string) => {
+const openStore = async () => {
   const { Purchases } = await import('@revenuecat/purchases-js');
 
-  if (!Purchases.isConfigured()) {
-    return Purchases.configure({
-      apiKey: API_KEY ?? '',
-      appUserId: userId ?? Purchases.generateRevenueCatAnonymousAppUserId(),
-    });
-  }
+  if (Purchases.isConfigured()) return Purchases.getSharedInstance();
 
-  const purchases = Purchases.getSharedInstance();
-  if (userId && purchases.getAppUserId() !== userId) {
-    await purchases.changeUser(userId);
-  }
-  return purchases;
+  return Purchases.configure({
+    apiKey: API_KEY ?? '',
+    appUserId: Purchases.generateRevenueCatAnonymousAppUserId(),
+  });
 };
 
-export const getCreditPacks = async (userId?: string) => {
-  const purchases = await openStore(userId);
+export const getCreditPacks = async () => {
+  const purchases = await openStore();
   const { all } = await purchases.getOfferings({
     offeringIdentifier: OFFERING_ID,
   });
@@ -64,7 +58,8 @@ const leaveCheckout = () => {
 export const buyCreditPack = async (buyer: Buyer, pack: CreditPack) => {
   const { ErrorCode, PurchasesError } =
     await import('@revenuecat/purchases-js');
-  const purchases = await openStore(buyer.id);
+  const purchases = await openStore();
+  await purchases.changeUser(`${buyer.id}:${crypto.randomUUID()}`);
 
   try {
     const { storeTransaction } = await purchases.purchase({
