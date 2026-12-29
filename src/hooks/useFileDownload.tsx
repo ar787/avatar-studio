@@ -22,7 +22,8 @@ export function useFileDownload({
       setLoading(true);
       const blob = await onDownload();
       onSuccess();
-      saveBlob(blob, generateUniqueFileName('avatar', 'png'));
+      const extension = blob.type === 'image/jpeg' ? 'jpeg' : 'png';
+      saveBlob(blob, generateUniqueFileName('avatar', extension));
     } catch {
       onError();
     } finally {

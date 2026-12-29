@@ -1,21 +1,13 @@
 import { tokenManager } from '@/utils/tokenManager';
 
-export const getAvatarDownloadBlob = async (path: string) => {
-  const token = await tokenManager.getToken();
-  const response = await fetch(`/api/v1/avatars/${path}.jpeg/download`, {
-    method: 'GET',
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-  });
+export const downloadPublicFile = async (url: string) => {
+  const response = await fetch(url);
 
   if (!response.ok) {
-    const errorData = await response.json();
-    throw new Error(errorData.message ?? 'Download failed');
+    throw new Error('Download failed');
   }
 
-  const result = await response.blob();
-  return result;
+  return response.blob();
 };
 
 export const downloadAvatarFromAlbum = async (
