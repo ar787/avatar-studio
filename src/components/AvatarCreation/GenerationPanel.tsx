@@ -15,7 +15,7 @@ import {
   useGeneratedAvatars,
   type SessionAvatar,
 } from '@/hooks/queries/avatars';
-import { trackAvatarDownload } from '@/services/analytics';
+import { trackOwnAvatarDownload } from '@/services/analytics';
 import { downloadAvatarFromLibrary } from '@/services/api/download.api';
 import type { AvatarDescription } from '@/types/avatar';
 import GenerateLabel from './GenerateLabel';
@@ -106,7 +106,7 @@ function FinishedAvatar({
 
   const { handleDownload, loading } = useFileDownload({
     onDownload: downloadAvatar,
-    onSuccess: () => trackAvatarDownload(libraryName ?? ''),
+    onSuccess: trackOwnAvatarDownload,
     onError: () => {
       notify.error('Download failed. Please try again later.');
     },

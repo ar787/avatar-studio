@@ -43,7 +43,7 @@ test('a sign-in sends one event, and a return visit sends none', async ({
   await page.getByRole('button', { name: /^Open creation/ }).click();
   await page.getByRole('button', { name: 'Download avatar' }).click();
 
-  await expectEvents(page, [['download_image', { image_name: 'image-1.png' }]]);
+  await expectEvents(page, [['download_image', { image_type: 'own' }]]);
 });
 
 test('a new avatar sends its style, and its download is counted', async ({
@@ -61,7 +61,7 @@ test('a new avatar sends its style, and its download is counted', async ({
   await expectEvents(page, [
     ['login', { method: 'password' }],
     ['create_avatar', { style: 'neon' }],
-    ['download_image', { image_name: 'image-1.png' }],
+    ['download_image', { image_type: 'own' }],
   ]);
 });
 
@@ -76,7 +76,7 @@ test('a download from the library is counted', async ({
   await (isMobile ? avatar.click() : avatar.hover());
   await page.getByRole('button', { name: 'Download avatar' }).click();
 
-  await expectEvents(page, [['download_image', { image_name: 'image-1.png' }]]);
+  await expectEvents(page, [['download_image', { image_type: 'own' }]]);
 });
 
 test('a new artwork sends its style', async ({ page, signIn }) => {
@@ -106,4 +106,23 @@ test('a refused description sends no event', async ({
   await expect(page.getByText("We can't make that one.")).toBeVisible();
 
   await expectEvents(page, [['login', { method: 'password' }]]);
+});
+
+test('a download of a ready-made avatar sends its name', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Open avatar avatar1' }).click();
+  await page.getByRole('button', { name: 'Download avatar' }).click();
+
+  await expectEvents(page, [
+    ['download_image', { image_type: 'ready_made', image_name: 'avatar1' }],
+  ]);
+});
+
+test('a download of a ready-made artwork sends its name', async ({ page }) => {
+  await page.goto('/artworks/horned-knight');
+  await page.getByRole('button', { name: 'Download both files' }).click();
+
+  await expectEvents(page, [
+    ['download_artwork', { artwork_name: 'horned-knight' }],
+  ]);
 });

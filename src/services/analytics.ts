@@ -18,8 +18,14 @@ export const trackAvatarCreation = (style: AvatarStyle) =>
 export const trackArtworkCreation = (style: AvatarStyle) =>
   logEvent(analytics, 'create_artwork', { style });
 
-export const trackAvatarDownload = (name: string) =>
-  logEvent(analytics, 'download_image', { image_name: name });
+export const trackReadyMadeAvatarDownload = (name: string) =>
+  logEvent(analytics, 'download_image', {
+    image_type: 'ready_made',
+    image_name: name,
+  });
+
+export const trackOwnAvatarDownload = () =>
+  logEvent(analytics, 'download_image', { image_type: 'own' });
 
 export const trackArtworkDownload = (name: string) =>
   logEvent(analytics, 'download_artwork', { artwork_name: name });

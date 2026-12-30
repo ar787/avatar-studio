@@ -2,7 +2,10 @@ import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DownloadIcon from '@mui/icons-material/FileDownloadOutlined';
 
-import { trackAvatarDownload } from '@/services/analytics';
+import {
+  trackOwnAvatarDownload,
+  trackReadyMadeAvatarDownload,
+} from '@/services/analytics';
 import { downloadPublicFile } from '@/services/api/download.api';
 import AvatarPreview from '@/components/AvatarPreview';
 import DialogHeader from '@/components/DialogHeader';
@@ -37,7 +40,10 @@ export default function AvatarView({
   const notify = useNotification();
   const { handleDownload, loading } = useFileDownload({
     onDownload: onDownload ?? (() => downloadPublicFile(imageUrl)),
-    onSuccess: () => trackAvatarDownload(name),
+    onSuccess: () =>
+      isGenerated
+        ? trackOwnAvatarDownload()
+        : trackReadyMadeAvatarDownload(name),
     onError: () => {
       if (onDownload || !window.open(imageUrl, '_blank')) {
         notify.error('Download failed. Please try again later.');
