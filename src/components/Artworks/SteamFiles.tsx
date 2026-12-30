@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { logEvent } from 'firebase/analytics';
 import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
@@ -7,8 +6,8 @@ import CheckIcon from '@mui/icons-material/Check';
 import DownloadIcon from '@mui/icons-material/FileDownloadOutlined';
 
 import { useNotification } from '@hooks/useNotification';
+import { trackArtworkDownload } from '@/services/analytics';
 import { downloadPublicFile } from '@/services/api/download.api';
-import { analytics } from '@/services/firebase';
 import type { SteamPiece, SteamPieceId } from '@/types/artwork';
 import { saveBlob } from '@/utils/saveBlob';
 import Button from '@ui/components/Button';
@@ -47,7 +46,7 @@ export default function SteamFiles({
     setLoadingIds(selected.map(({ id }) => id));
     await Promise.all(selected.map(download));
     setLoadingIds([]);
-    logEvent(analytics, 'download_artwork', { artwork_name: fileName });
+    trackArtworkDownload(fileName);
   };
 
   return (

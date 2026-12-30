@@ -3,6 +3,7 @@ import {
   useMutationState,
   useQueryClient,
 } from '@tanstack/react-query';
+import { trackAvatarCreation } from '@/services/analytics';
 import {
   generateAvatar,
   type GenerateAvatarResponse,
@@ -20,7 +21,8 @@ export function useGenerateAvatar() {
     mutationKey: mutationKeys.generateAvatar(),
     gcTime: Infinity,
     mutationFn: generateAvatar,
-    onSuccess: ({ data }) => {
+    onSuccess: ({ data }, { style }) => {
+      trackAvatarCreation(style);
       dispatch(setProfile({ credits: data?.remainingCredits ?? 0 }));
       queryClient.invalidateQueries({ queryKey: queryKeys.generatedAvatars() });
     },

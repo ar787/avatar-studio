@@ -1,5 +1,7 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
+import { getAdditionalUserInfo } from 'firebase/auth';
 
+import { trackSignIn, trackSignUp } from '@/services/analytics';
 import {
   signInUser,
   signOutUser,
@@ -16,6 +18,7 @@ export const signIn = createAsyncThunk(
     { dispatch },
   ) => {
     const result = await signInUser(email, password);
+    trackSignIn('password');
     await dispatch(fetchUserProfile());
     return result.user.toJSON();
   },
@@ -28,6 +31,7 @@ export const signUp = createAsyncThunk(
     { dispatch },
   ) => {
     const result = await signUpUser(email, password);
+    trackSignUp('password');
     await createUserDocument();
     await dispatch(fetchUserProfile());
     return result.user.toJSON();
@@ -38,6 +42,9 @@ export const signInWithGoogle = createAsyncThunk(
   'auth/google',
   async (_, { dispatch }) => {
     const result = await signInByGoogleAccount();
+    const isNewUser = getAdditionalUserInfo(result)?.isNewUser;
+    const track = isNewUser ? trackSignUp : trackSignIn;
+    track('google');
     await createUserDocument();
     await dispatch(fetchUserProfile());
     return result.user.toJSON();

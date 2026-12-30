@@ -1,10 +1,12 @@
-import { logEvent } from 'firebase/analytics';
 import DialogActions from '@mui/material/DialogActions';
 import DialogContent from '@mui/material/DialogContent';
 import DownloadIcon from '@mui/icons-material/FileDownloadOutlined';
 
+import {
+  trackOwnAvatarDownload,
+  trackReadyMadeAvatarDownload,
+} from '@/services/analytics';
 import { downloadPublicFile } from '@/services/api/download.api';
-import { analytics } from '@/services/firebase';
 import AvatarPreview from '@/components/AvatarPreview';
 import DialogHeader from '@/components/DialogHeader';
 import Button from '@ui/components/Button';
@@ -38,11 +40,10 @@ export default function AvatarView({
   const notify = useNotification();
   const { handleDownload, loading } = useFileDownload({
     onDownload: onDownload ?? (() => downloadPublicFile(imageUrl)),
-    onSuccess: () => {
-      logEvent(analytics, 'download_image', {
-        image_name: name,
-      });
-    },
+    onSuccess: () =>
+      isGenerated
+        ? trackOwnAvatarDownload()
+        : trackReadyMadeAvatarDownload(name),
     onError: () => {
       if (onDownload || !window.open(imageUrl, '_blank')) {
         notify.error('Download failed. Please try again later.');
