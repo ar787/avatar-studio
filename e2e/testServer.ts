@@ -1,6 +1,8 @@
 import { setTimeout as wait } from 'node:timers/promises';
 import type { BrowserContext, Route } from '@playwright/test';
 
+import { answerAdScript, type AdService } from './testAds';
+
 const STORAGE_URL =
   'https://firebasestorage.googleapis.com/v0/b/test-bucket/o/';
 
@@ -164,10 +166,14 @@ export class TestServer {
   failsDownloads = false;
   refusesDescriptions = false;
   slowFile = '';
+  ads: AdService = 'blocked';
   private readonly token = makeToken();
 
   async start(context: BrowserContext) {
     await context.route(/^https:/, (route) => route.abort());
+    await context.route('**/tag/js/gpt.js', (route) =>
+      answerAdScript(route, this.ads),
+    );
     await context.route('**/api/v1/**', (route) => this.answerApi(route));
     await context.route(`${STORAGE_URL}**`, (route) =>
       this.answerStorage(route),

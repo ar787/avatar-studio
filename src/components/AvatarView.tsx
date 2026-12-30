@@ -39,6 +39,7 @@ export default function AvatarView({
 }: Readonly<AvatarViewProps>) {
   const notify = useNotification();
   const { handleDownload, loading } = useFileDownload({
+    imageUrl,
     onDownload: onDownload ?? (() => downloadPublicFile(imageUrl)),
     onSuccess: () =>
       isGenerated
