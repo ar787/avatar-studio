@@ -89,8 +89,21 @@ const API_ANSWERS: Record<string, unknown> = {
     price: 6,
     promptMaxLength: 300,
   },
-  'GET /users/profile': { ...USER, credits: 5, displayName: 'Player' },
+  'GET /users/profile': { ...USER, credits: 6, displayName: 'Player' },
   'POST /auth': {},
+  'POST /avatars': {
+    generatedAvatarUrls: [ownAvatar.url],
+    remainingCredits: 4,
+  },
+  'POST /artworks': {
+    artwork: {
+      ...ownArtwork,
+      id: 'new-artwork',
+      status: 'queued',
+      media: null,
+    },
+    remainingCredits: 0,
+  },
 };
 
 const API_DOWNLOADS: Record<string, Buffer> = {
@@ -149,6 +162,7 @@ const makeToken = () => {
 export class TestServer {
   allowsStorageRequests = true;
   failsDownloads = false;
+  refusesDescriptions = false;
   slowFile = '';
   private readonly token = makeToken();
 
@@ -161,7 +175,7 @@ export class TestServer {
     await context.route('**/documents:runQuery', (route) =>
       this.answerJson(route, ARTWORK_LIST),
     );
-    await context.route('**/accounts:signInWithPassword**', (route) =>
+    await context.route(/accounts:(signInWithPassword|signUp)/, (route) =>
       this.answerJson(route, {
         idToken: this.token,
         refreshToken: 'refresh',
@@ -202,6 +216,9 @@ export class TestServer {
             body: API_DOWNLOADS[path],
             contentType: 'application/octet-stream',
           });
+    }
+    if (call === 'POST /avatars' && this.refusesDescriptions) {
+      return this.answerJson(route, { status: 'ContentPolicyError' }, 400);
     }
     return call in API_ANSWERS
       ? this.answerJson(route, { success: true, data: API_ANSWERS[call] })

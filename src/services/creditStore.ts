@@ -37,8 +37,17 @@ export const getCreditPacks = async () => {
   const packs = PACKS.flatMap((pack): CreditPack[] => {
     const storePackage = storePackages[pack.id];
     if (!storePackage) return [];
-    const price = storePackage.product.price.formattedPrice;
-    return [{ ...pack, price, storePackage }];
+    const { formattedPrice, amountMicros, currency } =
+      storePackage.product.price;
+    return [
+      {
+        ...pack,
+        price: formattedPrice,
+        amount: amountMicros / 1_000_000,
+        currency,
+        storePackage,
+      },
+    ];
   });
 
   if (packs.length === 0) {

@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { trackArtworkCreation } from '@/services/analytics';
 import { createArtwork } from '@/services/api/artwork.api';
 import { useAppDispatch } from '@/store/hooks';
 import { setProfile } from '@/store/user/userSlice';
@@ -11,7 +12,8 @@ export function useCreateArtwork() {
 
   const { mutateAsync: create, isPending } = useMutation({
     mutationFn: createArtwork,
-    onSuccess: async ({ artwork, remainingCredits }) => {
+    onSuccess: async ({ artwork, remainingCredits }, { style }) => {
+      trackArtworkCreation(style);
       dispatch(setProfile({ credits: remainingCredits }));
       await queryClient.cancelQueries({ queryKey: queryKeys.ownArtworks() });
       queryClient.setQueryData<OwnArtwork[]>(
