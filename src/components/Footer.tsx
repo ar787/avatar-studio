@@ -2,6 +2,7 @@ import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 
 const links = [
+  { href: '/terms#prices', label: 'Prices' },
   { href: '/terms', label: 'Terms' },
   { href: '/refunds', label: 'Refunds' },
   { href: '/privacy', label: 'Privacy' },
@@ -14,6 +15,7 @@ export default function Footer() {
       component="footer"
       direction="row"
       sx={{
+        flexWrap: 'wrap',
         justifyContent: 'center',
         gap: 1,
         pb: { xs: 'calc(96px + env(safe-area-inset-bottom))', md: 4 },
