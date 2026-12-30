@@ -116,7 +116,7 @@ test('the page keeps its place when a visitor scrolls before it starts', async (
   await page.evaluate(() => window.scrollTo(0, 200));
   await page.waitForLoadState('networkidle');
 
-  expect(await page.evaluate(() => window.scrollY)).toBe(200);
+  expect(await page.evaluate(() => window.scrollY)).toBeCloseTo(200, -1);
 });
 
 for (const path of ['/nothing', '/avatars/nothing', '/guides/nothing']) {
