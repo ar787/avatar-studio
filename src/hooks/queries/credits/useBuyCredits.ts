@@ -1,6 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
 
 import { useNotification } from '@/hooks/useNotification';
+import { trackCheckoutStart, trackPurchase } from '@/services/analytics';
 import { claimPurchase } from '@/services/api/purchase.api';
 import { buyCreditPack } from '@/services/creditStore';
 import { selectAuthUser } from '@/store/auth/authSelectors';
@@ -26,11 +27,13 @@ export function useBuyCredits() {
     mutationFn: async (pack: CreditPack) => {
       if (!user) return;
 
+      trackCheckoutStart(pack);
       const transactionId = await buyCreditPack(
         { id: user.uid, email: user.email ?? undefined },
         pack,
       );
       if (!transactionId) return;
+      trackPurchase(pack, transactionId);
 
       try {
         const credits = await claim.mutateAsync(transactionId);

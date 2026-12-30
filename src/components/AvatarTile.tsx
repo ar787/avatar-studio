@@ -9,6 +9,7 @@ import { useNotification } from '@hooks/useNotification';
 import AIBadge from '@/components/AIBadge';
 import AvatarImage from '@/components/AvatarImage';
 import AvatarView from '@/components/AvatarView';
+import { trackAvatarDownload } from '@/services/analytics';
 import GlassIconButton from '@ui/components/GlassIconButton';
 import {
   AvatarEditorDialog,
@@ -46,7 +47,7 @@ export default function AvatarTile({
 
   const { handleDownload, loading } = useFileDownload({
     onDownload,
-    onSuccess: () => {},
+    onSuccess: () => trackAvatarDownload(name),
     onError: () => {
       notify.error('Download failed. Please try again later.');
     },

@@ -5,5 +5,7 @@ export type CreditPack = {
   credits: number;
   label?: string;
   price: string;
+  amount: number;
+  currency: string;
   storePackage: Package;
 };
