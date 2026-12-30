@@ -65,10 +65,15 @@ test('a new avatar sends its style, and its download is counted', async ({
   ]);
 });
 
-test('a download from the library is counted', async ({ page, signIn }) => {
+test('a download from the library is counted', async ({
+  page,
+  signIn,
+  isMobile,
+}) => {
   await signIn();
   await page.goto('/avatar-generation');
-  await page.getByRole('button', { name: 'Open avatar' }).hover();
+  const avatar = page.getByRole('button', { name: 'Open avatar' });
+  await (isMobile ? avatar.click() : avatar.hover());
   await page.getByRole('button', { name: 'Download avatar' }).click();
 
   await expectEvents(page, [['download_image', { image_name: 'image-1.png' }]]);
