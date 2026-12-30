@@ -1,7 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from '@tanstack/react-router';
-
-import router from '@/router';
+import { useNavigate, useRouter } from '@tanstack/react-router';
 
 type UseSignOutProps = {
   signOut: () => Promise<void>;
@@ -16,6 +14,7 @@ export const useSignOut = ({
   const [loading, setLoading] = useState(false);
 
   const navigate = useNavigate();
+  const router = useRouter();
 
   const handleSignOut = async () => {
     try {
@@ -27,7 +26,11 @@ export const useSignOut = ({
         state: { hasSignedOut: true },
       });
       router.update({
-        context: { auth: undefined!, notification: undefined! },
+        context: {
+          ...router.options.context,
+          auth: undefined!,
+          notification: undefined!,
+        },
       });
       onSuccess();
     } catch {

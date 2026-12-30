@@ -74,6 +74,26 @@
       a {
         color: var(--accent);
       }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 20px;
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 16px 20px 0;
+        font-size: 15px;
+      }
+      nav a {
+        padding: 8px 0;
+        text-decoration: none;
+      }
+      nav a:hover {
+        text-decoration: underline;
+      }
+      nav a:first-child {
+        color: var(--ink);
+        font-weight: 700;
+      }
       .date {
         color: var(--soft);
       }
@@ -89,6 +109,13 @@
     </style>
   </head>
   <body>
+    <nav aria-label="Main">
+      <a href="/">MyProfileAvatar</a>
+      <a href="/artworks">Artworks</a>
+      <a href="/guides">Guides</a>
+      <a href="/about">About</a>
+      <a href="/support">Support</a>
+    </nav>
     <main>
       <h1>MyProfileAvatar refund policy</h1>
       <p class="date">Last updated: December 30, 2026</p>

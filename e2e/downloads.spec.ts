@@ -1,8 +1,8 @@
 import { readFile } from 'node:fs/promises';
 import type { Download, Page } from '@playwright/test';
 
-import { expect, test } from './fixtures';
-import { FILES } from './testServer';
+import { expect, test, visit } from './fixtures';
+import { FILES, READY_MADE_AVATAR } from './testServer';
 
 const ERROR = 'Download failed. Please try again later.';
 
@@ -40,8 +40,8 @@ test.describe('Avatar downloads', () => {
   test('a visitor saves a ready-made avatar without an account', async ({
     page,
   }) => {
-    await page.goto('/');
-    await page.getByRole('button', { name: 'Open avatar avatar1' }).click();
+    await visit(page, '/');
+    await page.getByRole('link', { name: READY_MADE_AVATAR }).click();
 
     const [download] = await saveFiles(page, () =>
       page.getByRole('button', { name: 'Download avatar' }).click(),
@@ -52,9 +52,21 @@ test.describe('Avatar downloads', () => {
     await expect(page.getByText(ERROR)).toBeHidden();
   });
 
+  test('a visitor saves a ready-made avatar from its own page', async ({
+    page,
+  }) => {
+    await visit(page, '/avatars/old-circus-clown-with-a-ruffled-collar');
+
+    const [download] = await saveFiles(page, () =>
+      page.getByRole('button', { name: 'Download', exact: true }).click(),
+    );
+
+    expect(await content(download)).toEqual(FILES.readyMadeAvatar);
+  });
+
   test('a user saves a ready-made avatar', async ({ page, signIn }) => {
     await signIn();
-    await page.getByRole('button', { name: 'Open avatar avatar1' }).click();
+    await page.getByRole('link', { name: READY_MADE_AVATAR }).click();
 
     const [download] = await saveFiles(page, () =>
       page.getByRole('button', { name: 'Download avatar' }).click(),
@@ -84,7 +96,7 @@ test.describe('Avatar downloads', () => {
   ]) {
     test(`a user saves an avatar from ${place}`, async ({ page, signIn }) => {
       await signIn();
-      await page.goto(path);
+      await visit(page, path);
       await page.getByRole('button', { name: 'Open avatar' }).click();
 
       const [download] = await saveFiles(page, () =>
@@ -114,7 +126,7 @@ test.describe('Avatar downloads', () => {
 
 test.describe('Artwork downloads', () => {
   test('a visitor saves both files of an artwork', async ({ page }) => {
-    await page.goto('/artworks/horned-knight');
+    await visit(page, '/artworks/horned-knight');
 
     const downloads = await saveFiles(
       page,
@@ -129,7 +141,7 @@ test.describe('Artwork downloads', () => {
   });
 
   test('a visitor saves one file of an artwork', async ({ page }) => {
-    await page.goto('/artworks/horned-knight');
+    await visit(page, '/artworks/horned-knight');
 
     const downloads = await saveFiles(page, () =>
       page.getByRole('button', { name: 'Download side piece' }).click(),
@@ -141,7 +153,7 @@ test.describe('Artwork downloads', () => {
   });
 
   test('a visitor saves the file for a Featured Artwork', async ({ page }) => {
-    await page.goto('/artworks/horned-knight');
+    await visit(page, '/artworks/horned-knight');
     await page.getByRole('tab', { name: 'Featured Artwork' }).click();
 
     const downloads = await saveFiles(page, () =>
@@ -158,7 +170,7 @@ test.describe('Artwork downloads', () => {
     signIn,
   }) => {
     await signIn();
-    await page.goto('/artworks/library/own-artwork');
+    await visit(page, '/artworks/library/own-artwork');
 
     const downloads = await saveFiles(
       page,
@@ -184,7 +196,7 @@ test.describe('When a download stops the other requests of its page, as in Safar
 
   test('a visitor saves both files of an artwork', async ({ page, server }) => {
     server.slowFile = 'main.gif';
-    await page.goto('/artworks/horned-knight');
+    await visit(page, '/artworks/horned-knight');
 
     const downloads = await saveFiles(
       page,
@@ -203,8 +215,8 @@ test.describe('While the browser asks to allow downloads', () => {
   test.beforeEach(({ page }) => page.clock.install());
 
   test('the avatar file waits for the answer', async ({ page }) => {
-    await page.goto('/');
-    await page.getByRole('button', { name: 'Open avatar avatar1' }).click();
+    await visit(page, '/');
+    await page.getByRole('link', { name: READY_MADE_AVATAR }).click();
     const [download] = await saveFiles(page, () =>
       page.getByRole('button', { name: 'Download avatar' }).click(),
     );
@@ -215,7 +227,7 @@ test.describe('While the browser asks to allow downloads', () => {
   });
 
   test('both artwork files wait for the answer', async ({ page }) => {
-    await page.goto('/artworks/horned-knight');
+    await visit(page, '/artworks/horned-knight');
     const downloads = await saveFiles(
       page,
       () => page.getByRole('button', { name: 'Download both files' }).click(),
@@ -236,8 +248,8 @@ test.describe('When the file storage refuses the address of the site', () => {
   });
 
   test('a ready-made avatar opens in a new tab', async ({ page }) => {
-    await page.goto('/');
-    await page.getByRole('button', { name: 'Open avatar avatar1' }).click();
+    await visit(page, '/');
+    await page.getByRole('link', { name: READY_MADE_AVATAR }).click();
     const newTab = page.waitForEvent('popup');
     await page.getByRole('button', { name: 'Download avatar' }).click();
 
@@ -245,7 +257,7 @@ test.describe('When the file storage refuses the address of the site', () => {
   });
 
   test('an artwork file opens in a new tab', async ({ page }) => {
-    await page.goto('/artworks/horned-knight');
+    await visit(page, '/artworks/horned-knight');
     const newTab = page.waitForEvent('popup');
     await page.getByRole('button', { name: 'Download side piece' }).click();
 

@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && npm run prerender",
+    "prerender": "vite build --ssr src/prerender/index.ts --outDir dist-ssr && node scripts/prerender.js",
     "lint": "eslint .",
     "deploy": "npm run build && firebase deploy",
     "preview": "vite preview",
@@ -31,6 +32,8 @@
     "react-redux": "^9.2.0"
   },
   "devDependencies": {
+    "@emotion/cache": "^11.14.0",
+    "@emotion/server": "^11.11.0",
     "@eslint/js": "^9.39.1",
     "@playwright/test": "^1.63.0",
     "@tanstack/react-query-devtools": "^5.100.14",
@@ -49,6 +52,7 @@
     "husky": "^9.1.7",
     "lint-staged": "^16.2.7",
     "prettier": "3.8.1",
+    "superstatic": "^12.0.0",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.46.4",
     "vite": "^7.2.4"
