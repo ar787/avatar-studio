@@ -29,11 +29,8 @@ export const renderPage = async (
   queryClient.setQueryData(avatarsQuery.queryKey, avatars);
   queryClient.setQueryData(artworksQuery.queryKey, artworks);
 
-  const router = createAppRouter(queryClient);
-  router.update({
-    ...router.options,
-    history: createMemoryHistory({ initialEntries: [path] }),
-  });
+  const history = createMemoryHistory({ initialEntries: [path] });
+  const router = createAppRouter(queryClient, history);
   attachRouterServerSsrUtils({ router, manifest: undefined });
 
   await router.load();

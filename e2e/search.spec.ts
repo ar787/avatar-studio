@@ -1,3 +1,4 @@
+import { setTimeout as wait } from 'node:timers/promises';
 import type { Page } from '@playwright/test';
 
 import { expect, test, visit } from './fixtures';
@@ -117,6 +118,24 @@ test('the page keeps its place when a visitor scrolls before it starts', async (
   await page.waitForLoadState('networkidle');
 
   expect(await page.evaluate(() => window.scrollY)).toBeCloseTo(200, -1);
+});
+
+test('a slow page opens at the top after a quick scroll and click', async ({
+  page,
+}) => {
+  await visit(page, '/');
+  await page.route('**/assets/*.js', async (route) => {
+    await wait(300);
+    await route.continue();
+  });
+  await page.evaluate(() => {
+    window.scrollTo(0, 400);
+    document.querySelector<HTMLElement>('a[href="/about"]')?.click();
+  });
+
+  await expect(
+    page.getByRole('heading', { name: 'About MyProfileAvatar' }),
+  ).toBeInViewport();
 });
 
 for (const path of ['/nothing', '/avatars/nothing', '/guides/nothing']) {
