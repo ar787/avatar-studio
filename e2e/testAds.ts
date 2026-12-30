@@ -1,6 +1,6 @@
 import type { Route } from '@playwright/test';
 
-export type AdService = 'blocked' | 'silent' | 'empty' | 'ready';
+export type AdService = 'blocked' | 'silent' | 'empty' | 'single' | 'ready';
 
 const installAdService = (answer: AdService) => {
   type AdEvent = Record<string, unknown>;
@@ -42,9 +42,10 @@ const installAdService = (answer: AdService) => {
   const display = (slot: { getSlotElementId: () => string }) => {
     count += 1;
     if (answer === 'silent') return;
+    const isEmpty = answer === 'empty' || (answer === 'single' && count > 1);
     setTimeout(() => {
-      send('slotRenderEnded', { slot, isEmpty: answer === 'empty' });
-      if (answer === 'empty') return;
+      send('slotRenderEnded', { slot, isEmpty });
+      if (isEmpty) return;
       send('rewardedSlotReady', {
         slot,
         makeRewardedVisible: () => showAd(slot),

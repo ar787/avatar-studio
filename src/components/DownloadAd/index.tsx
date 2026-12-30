@@ -2,7 +2,7 @@ import { useCallback, useRef, useState, type ReactNode } from 'react';
 
 import { DownloadAdContext } from '@hooks/useDownloadAd';
 import { trackDownloadAd } from '@/services/analytics';
-import { loadRewardedAd } from '@/services/rewardedAds';
+import { loadRewardedAd, type RewardedAd } from '@/services/rewardedAds';
 import DownloadAdDialog from './DownloadAdDialog';
 
 type Offer = {
@@ -19,12 +19,13 @@ export default function DownloadAdProvider({
   const [offer, setOffer] = useState<Offer>();
   const [isPlaying, setIsPlaying] = useState(false);
   const unlockedItems = useRef(new Set<string>());
+  const declinedAd = useRef<RewardedAd>(null);
   const lastRequest = useRef<Promise<unknown>>(Promise.resolve());
 
   const offerAd = useCallback(async (item: string) => {
     if (unlockedItems.current.has(item)) return true;
 
-    const ad = await loadRewardedAd();
+    const ad = declinedAd.current ?? (await loadRewardedAd());
     if (!ad) return true;
 
     setIsPlaying(false);
@@ -33,11 +34,12 @@ export default function DownloadAdProvider({
     );
     if (!isAccepted) {
       setOffer(undefined);
-      ad.discard();
+      declinedAd.current = ad;
       trackDownloadAd('declined');
       return false;
     }
 
+    declinedAd.current = null;
     setIsPlaying(true);
     const isWatched = await ad.show();
     setOffer(undefined);

@@ -92,6 +92,23 @@ test.describe('When there is an ad', () => {
     expect(downloads).toHaveLength(0);
   });
 
+  test('an ad that the visitor did not want is offered again', async ({
+    page,
+    server,
+  }) => {
+    server.ads = 'single';
+    const downloads = countDownloads(page);
+    await openAvatar(page);
+    await downloadAvatar(page);
+    await page.getByRole('button', { name: 'Not now' }).click();
+    await expect(adOffer(page)).toBeHidden();
+
+    await downloadAvatar(page);
+    await watchAd(page);
+
+    await expect.poll(() => downloads.length).toBe(1);
+  });
+
   test('nothing is saved when the visitor closes the ad too early', async ({
     page,
   }) => {

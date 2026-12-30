@@ -4,7 +4,6 @@ const LOAD_TIMEOUT_MS = 6_000;
 
 export type RewardedAd = {
   show: () => Promise<boolean>;
-  discard: () => void;
 };
 
 let isAvailable = Boolean(AD_UNIT);
@@ -99,10 +98,7 @@ export const loadRewardedAd = () =>
         if (isEmpty) finish(null);
       });
       onSlotEvent(newSlot, 'rewardedSlotReady', (event) =>
-        finish({
-          show: () => showAd(newSlot, event),
-          discard: () => googletag.destroySlots([newSlot]),
-        }),
+        finish({ show: () => showAd(newSlot, event) }),
       );
       googletag.enableServices();
       googletag.display(newSlot);
