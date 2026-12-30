@@ -174,6 +174,7 @@ test('a visitor in Europe can change the ad consent', async ({ page }) => {
   const link = page.getByRole('button', {
     name: 'Privacy and cookie settings',
   });
+  await page.waitForFunction(() => 'googlefc' in window);
   await expect(link).toBeHidden();
 
   await page.evaluate(() => {
