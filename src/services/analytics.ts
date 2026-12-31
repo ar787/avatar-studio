@@ -5,6 +5,7 @@ import type { AvatarStyle } from '@/types/avatar';
 import type { CreditPack } from '@/types/credits';
 
 type SignInMethod = 'password' | 'google';
+type DownloadAdResult = 'watched' | 'closed' | 'declined';
 
 export const trackSignUp = (method: SignInMethod) =>
   logEvent(analytics, 'sign_up', { method });
@@ -29,6 +30,9 @@ export const trackOwnAvatarDownload = () =>
 
 export const trackArtworkDownload = (name: string) =>
   logEvent(analytics, 'download_artwork', { artwork_name: name });
+
+export const trackDownloadAd = (result: DownloadAdResult) =>
+  logEvent(analytics, 'download_ad', { result });
 
 export const trackCreditsView = () => logEvent(analytics, 'view_credits');
 

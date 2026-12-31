@@ -46,6 +46,7 @@ export default function AvatarTile({
   const notify = useNotification();
 
   const { handleDownload, loading } = useFileDownload({
+    imageUrl: src,
     onDownload,
     onSuccess: trackOwnAvatarDownload,
     onError: () => {

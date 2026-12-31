@@ -1,6 +1,8 @@
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 
+import { useAdConsent } from '@hooks/useAdConsent';
+
 const links = [
   { href: '/terms#prices', label: 'Prices' },
   { href: '/terms', label: 'Terms' },
@@ -9,7 +11,16 @@ const links = [
   { href: '/support', label: 'Support' },
 ];
 
+const linkStyle = {
+  variant: 'caption',
+  color: 'text.secondary',
+  underline: 'hover',
+  sx: { p: 1 },
+} as const;
+
 export default function Footer() {
+  const { needsConsent, changeConsent } = useAdConsent();
+
   return (
     <Stack
       component="footer"
@@ -22,17 +33,15 @@ export default function Footer() {
       }}
     >
       {links.map(({ href, label }) => (
-        <Link
-          key={href}
-          href={href}
-          variant="caption"
-          color="text.secondary"
-          underline="hover"
-          sx={{ p: 1 }}
-        >
+        <Link key={href} href={href} {...linkStyle}>
           {label}
         </Link>
       ))}
+      {needsConsent && (
+        <Link component="button" onClick={changeConsent} {...linkStyle}>
+          Privacy and cookie settings
+        </Link>
+      )}
     </Stack>
   );
 }

@@ -32,6 +32,7 @@ export default defineConfig({
       VITE_MESSAGING_SENDER_ID: '1',
       VITE_APP_ID: '1:1:web:1',
       VITE_MEASUREMENT_ID: 'G-TEST',
+      VITE_REWARDED_AD_UNIT: '/test/rewarded',
     },
   },
 });

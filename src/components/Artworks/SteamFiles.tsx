@@ -5,6 +5,7 @@ import Typography from '@mui/material/Typography';
 import CheckIcon from '@mui/icons-material/Check';
 import DownloadIcon from '@mui/icons-material/FileDownloadOutlined';
 
+import { useDownloadAd } from '@hooks/useDownloadAd';
 import { useNotification } from '@hooks/useNotification';
 import { trackArtworkDownload } from '@/services/analytics';
 import { downloadPublicFile } from '@/services/api/download.api';
@@ -26,26 +27,36 @@ export default function SteamFiles({
   fileName,
 }: Readonly<SteamFilesProps>) {
   const notify = useNotification();
+  const unlockDownload = useDownloadAd();
   const [loadingIds, setLoadingIds] = useState<SteamPieceId[]>([]);
 
   const isBelowLimit = pieces.every(
     ({ bytes }) => bytes <= STEAM_MAX_FILE_BYTES,
   );
 
-  const download = async ({ id, url }: SteamPiece) => {
-    try {
-      saveBlob(await downloadPublicFile(url), `${fileName}-${id}.gif`);
-    } catch {
-      if (!window.open(url, '_blank')) {
-        notify.error('Download failed. Please try again later.');
-      }
-    }
-  };
+  const loadFiles = (selected: SteamPiece[]) =>
+    Promise.all(
+      selected.map(async (piece) => ({
+        ...piece,
+        blob: await downloadPublicFile(piece.url).catch(() => null),
+      })),
+    );
 
   const handleDownload = async (selected: SteamPiece[]) => {
     setLoadingIds(selected.map(({ id }) => id));
-    await Promise.all(selected.map(download));
+    const files = await loadFiles(selected);
+    const isUnlocked =
+      files.every(({ blob }) => !blob) || (await unlockDownload(pieces[0].url));
     setLoadingIds([]);
+    if (!isUnlocked) return;
+
+    for (const { id, url, blob } of files) {
+      if (blob) {
+        saveBlob(blob, `${fileName}-${id}.gif`);
+      } else if (!window.open(url, '_blank')) {
+        notify.error('Download failed. Please try again later.');
+      }
+    }
     trackArtworkDownload(fileName);
   };
 

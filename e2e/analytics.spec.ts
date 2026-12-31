@@ -79,6 +79,25 @@ test('a download from the library is counted', async ({
   await expectEvents(page, [['download_image', { image_type: 'own' }]]);
 });
 
+test('a watched ad is counted before the download', async ({
+  page,
+  server,
+}) => {
+  server.ads = 'ready';
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Open avatar avatar1' }).click();
+  await page.getByRole('button', { name: 'Download avatar' }).click();
+  await page.getByRole('button', { name: 'Watch ad' }).click();
+  const ad = page.frameLocator('[title="Advertisement"]');
+  await ad.getByRole('button', { name: 'End of the ad' }).click();
+  await ad.getByRole('button', { name: 'Close the ad' }).click();
+
+  await expectEvents(page, [
+    ['download_ad', { result: 'watched' }],
+    ['download_image', { image_type: 'ready_made', image_name: 'avatar1' }],
+  ]);
+});
+
 test('a new artwork sends its style', async ({ page, signIn }) => {
   await signIn();
   await page.goto('/artworks/new');

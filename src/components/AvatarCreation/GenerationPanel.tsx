@@ -105,6 +105,7 @@ function FinishedAvatar({
   const downloadAvatar = () => downloadAvatarFromLibrary(libraryName ?? '');
 
   const { handleDownload, loading } = useFileDownload({
+    imageUrl: avatar.url,
     onDownload: downloadAvatar,
     onSuccess: trackOwnAvatarDownload,
     onError: () => {
