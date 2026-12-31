@@ -17,8 +17,12 @@ import { Route as LayoutSettingsRouteImport } from './routes/_layout/settings'
 import { Route as LayoutCreditsRouteImport } from './routes/_layout/credits'
 import { Route as LayoutAvatarGenerationRouteImport } from './routes/_layout/avatar-generation'
 import { Route as LayoutAboutRouteImport } from './routes/_layout/about'
+import { Route as LayoutGuidesIndexRouteImport } from './routes/_layout/guides/index'
 import { Route as LayoutArtworksIndexRouteImport } from './routes/_layout/artworks/index'
 import { Route as LayoutAlbumsIndexRouteImport } from './routes/_layout/albums/index'
+import { Route as LayoutThemesThemeIdRouteImport } from './routes/_layout/themes/$themeId'
+import { Route as LayoutGuidesGuideSlugRouteImport } from './routes/_layout/guides/$guideSlug'
+import { Route as LayoutAvatarsAvatarSlugRouteImport } from './routes/_layout/avatars/$avatarSlug'
 import { Route as LayoutArtworksNewRouteImport } from './routes/_layout/artworks/new'
 import { Route as LayoutArtworksArtworkIdRouteImport } from './routes/_layout/artworks/$artworkId'
 import { Route as LayoutAlbumsAlbumIdRouteImport } from './routes/_layout/albums/$albumId'
@@ -63,6 +67,11 @@ const LayoutAboutRoute = LayoutAboutRouteImport.update({
   path: '/about',
   getParentRoute: () => LayoutRoute,
 } as any)
+const LayoutGuidesIndexRoute = LayoutGuidesIndexRouteImport.update({
+  id: '/guides/',
+  path: '/guides/',
+  getParentRoute: () => LayoutRoute,
+} as any)
 const LayoutArtworksIndexRoute = LayoutArtworksIndexRouteImport.update({
   id: '/artworks/',
   path: '/artworks/',
@@ -71,6 +80,21 @@ const LayoutArtworksIndexRoute = LayoutArtworksIndexRouteImport.update({
 const LayoutAlbumsIndexRoute = LayoutAlbumsIndexRouteImport.update({
   id: '/albums/',
   path: '/albums/',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutThemesThemeIdRoute = LayoutThemesThemeIdRouteImport.update({
+  id: '/themes/$themeId',
+  path: '/themes/$themeId',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutGuidesGuideSlugRoute = LayoutGuidesGuideSlugRouteImport.update({
+  id: '/guides/$guideSlug',
+  path: '/guides/$guideSlug',
+  getParentRoute: () => LayoutRoute,
+} as any)
+const LayoutAvatarsAvatarSlugRoute = LayoutAvatarsAvatarSlugRouteImport.update({
+  id: '/avatars/$avatarSlug',
+  path: '/avatars/$avatarSlug',
   getParentRoute: () => LayoutRoute,
 } as any)
 const LayoutArtworksNewRoute = LayoutArtworksNewRouteImport.update({
@@ -106,8 +130,12 @@ export interface FileRoutesByFullPath {
   '/albums/$albumId': typeof LayoutAlbumsAlbumIdRoute
   '/artworks/$artworkId': typeof LayoutArtworksArtworkIdRoute
   '/artworks/new': typeof LayoutArtworksNewRoute
+  '/avatars/$avatarSlug': typeof LayoutAvatarsAvatarSlugRoute
+  '/guides/$guideSlug': typeof LayoutGuidesGuideSlugRoute
+  '/themes/$themeId': typeof LayoutThemesThemeIdRoute
   '/albums/': typeof LayoutAlbumsIndexRoute
   '/artworks/': typeof LayoutArtworksIndexRoute
+  '/guides/': typeof LayoutGuidesIndexRoute
   '/artworks/library/$artworkId': typeof LayoutArtworksLibraryArtworkIdRoute
 }
 export interface FileRoutesByTo {
@@ -121,8 +149,12 @@ export interface FileRoutesByTo {
   '/albums/$albumId': typeof LayoutAlbumsAlbumIdRoute
   '/artworks/$artworkId': typeof LayoutArtworksArtworkIdRoute
   '/artworks/new': typeof LayoutArtworksNewRoute
+  '/avatars/$avatarSlug': typeof LayoutAvatarsAvatarSlugRoute
+  '/guides/$guideSlug': typeof LayoutGuidesGuideSlugRoute
+  '/themes/$themeId': typeof LayoutThemesThemeIdRoute
   '/albums': typeof LayoutAlbumsIndexRoute
   '/artworks': typeof LayoutArtworksIndexRoute
+  '/guides': typeof LayoutGuidesIndexRoute
   '/artworks/library/$artworkId': typeof LayoutArtworksLibraryArtworkIdRoute
 }
 export interface FileRoutesById {
@@ -138,8 +170,12 @@ export interface FileRoutesById {
   '/_layout/albums/$albumId': typeof LayoutAlbumsAlbumIdRoute
   '/_layout/artworks/$artworkId': typeof LayoutArtworksArtworkIdRoute
   '/_layout/artworks/new': typeof LayoutArtworksNewRoute
+  '/_layout/avatars/$avatarSlug': typeof LayoutAvatarsAvatarSlugRoute
+  '/_layout/guides/$guideSlug': typeof LayoutGuidesGuideSlugRoute
+  '/_layout/themes/$themeId': typeof LayoutThemesThemeIdRoute
   '/_layout/albums/': typeof LayoutAlbumsIndexRoute
   '/_layout/artworks/': typeof LayoutArtworksIndexRoute
+  '/_layout/guides/': typeof LayoutGuidesIndexRoute
   '/_layout/artworks/library/$artworkId': typeof LayoutArtworksLibraryArtworkIdRoute
 }
 export interface FileRouteTypes {
@@ -155,8 +191,12 @@ export interface FileRouteTypes {
     | '/albums/$albumId'
     | '/artworks/$artworkId'
     | '/artworks/new'
+    | '/avatars/$avatarSlug'
+    | '/guides/$guideSlug'
+    | '/themes/$themeId'
     | '/albums/'
     | '/artworks/'
+    | '/guides/'
     | '/artworks/library/$artworkId'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -170,8 +210,12 @@ export interface FileRouteTypes {
     | '/albums/$albumId'
     | '/artworks/$artworkId'
     | '/artworks/new'
+    | '/avatars/$avatarSlug'
+    | '/guides/$guideSlug'
+    | '/themes/$themeId'
     | '/albums'
     | '/artworks'
+    | '/guides'
     | '/artworks/library/$artworkId'
   id:
     | '__root__'
@@ -186,8 +230,12 @@ export interface FileRouteTypes {
     | '/_layout/albums/$albumId'
     | '/_layout/artworks/$artworkId'
     | '/_layout/artworks/new'
+    | '/_layout/avatars/$avatarSlug'
+    | '/_layout/guides/$guideSlug'
+    | '/_layout/themes/$themeId'
     | '/_layout/albums/'
     | '/_layout/artworks/'
+    | '/_layout/guides/'
     | '/_layout/artworks/library/$artworkId'
   fileRoutesById: FileRoutesById
 }
@@ -255,6 +303,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LayoutAboutRouteImport
       parentRoute: typeof LayoutRoute
     }
+    '/_layout/guides/': {
+      id: '/_layout/guides/'
+      path: '/guides'
+      fullPath: '/guides/'
+      preLoaderRoute: typeof LayoutGuidesIndexRouteImport
+      parentRoute: typeof LayoutRoute
+    }
     '/_layout/artworks/': {
       id: '/_layout/artworks/'
       path: '/artworks'
@@ -267,6 +322,27 @@ declare module '@tanstack/react-router' {
       path: '/albums'
       fullPath: '/albums/'
       preLoaderRoute: typeof LayoutAlbumsIndexRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/themes/$themeId': {
+      id: '/_layout/themes/$themeId'
+      path: '/themes/$themeId'
+      fullPath: '/themes/$themeId'
+      preLoaderRoute: typeof LayoutThemesThemeIdRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/guides/$guideSlug': {
+      id: '/_layout/guides/$guideSlug'
+      path: '/guides/$guideSlug'
+      fullPath: '/guides/$guideSlug'
+      preLoaderRoute: typeof LayoutGuidesGuideSlugRouteImport
+      parentRoute: typeof LayoutRoute
+    }
+    '/_layout/avatars/$avatarSlug': {
+      id: '/_layout/avatars/$avatarSlug'
+      path: '/avatars/$avatarSlug'
+      fullPath: '/avatars/$avatarSlug'
+      preLoaderRoute: typeof LayoutAvatarsAvatarSlugRouteImport
       parentRoute: typeof LayoutRoute
     }
     '/_layout/artworks/new': {
@@ -309,8 +385,12 @@ interface LayoutRouteChildren {
   LayoutAlbumsAlbumIdRoute: typeof LayoutAlbumsAlbumIdRoute
   LayoutArtworksArtworkIdRoute: typeof LayoutArtworksArtworkIdRoute
   LayoutArtworksNewRoute: typeof LayoutArtworksNewRoute
+  LayoutAvatarsAvatarSlugRoute: typeof LayoutAvatarsAvatarSlugRoute
+  LayoutGuidesGuideSlugRoute: typeof LayoutGuidesGuideSlugRoute
+  LayoutThemesThemeIdRoute: typeof LayoutThemesThemeIdRoute
   LayoutAlbumsIndexRoute: typeof LayoutAlbumsIndexRoute
   LayoutArtworksIndexRoute: typeof LayoutArtworksIndexRoute
+  LayoutGuidesIndexRoute: typeof LayoutGuidesIndexRoute
   LayoutArtworksLibraryArtworkIdRoute: typeof LayoutArtworksLibraryArtworkIdRoute
 }
 
@@ -323,8 +403,12 @@ const LayoutRouteChildren: LayoutRouteChildren = {
   LayoutAlbumsAlbumIdRoute: LayoutAlbumsAlbumIdRoute,
   LayoutArtworksArtworkIdRoute: LayoutArtworksArtworkIdRoute,
   LayoutArtworksNewRoute: LayoutArtworksNewRoute,
+  LayoutAvatarsAvatarSlugRoute: LayoutAvatarsAvatarSlugRoute,
+  LayoutGuidesGuideSlugRoute: LayoutGuidesGuideSlugRoute,
+  LayoutThemesThemeIdRoute: LayoutThemesThemeIdRoute,
   LayoutAlbumsIndexRoute: LayoutAlbumsIndexRoute,
   LayoutArtworksIndexRoute: LayoutArtworksIndexRoute,
+  LayoutGuidesIndexRoute: LayoutGuidesIndexRoute,
   LayoutArtworksLibraryArtworkIdRoute: LayoutArtworksLibraryArtworkIdRoute,
 }
 

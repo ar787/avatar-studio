@@ -7,12 +7,19 @@ type Fixtures = {
   signIn: () => Promise<void>;
 };
 
+export const visit = async (page: Page, path: string) => {
+  await page.goto(path);
+  await page.waitForLoadState('networkidle');
+};
+
 const signInAs = async (page: Page) => {
   await page.goto('/sign-in');
   await page.getByPlaceholder('Email Address').fill(USER.email);
   await page.getByPlaceholder('Password').fill(USER.password);
   await page.getByRole('button', { name: 'Sign In', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Avatars' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'AI avatar maker and free avatars' }),
+  ).toBeVisible();
 };
 
 export const test = base.extend<Fixtures>({

@@ -1,21 +1,34 @@
-import React from 'react';
+import React, { type MouseEvent } from 'react';
 import ButtonBase from '@mui/material/ButtonBase';
+import { createLink } from '@tanstack/react-router';
 
 import AvatarImage from '@/components/AvatarImage';
-import type { AvatarType } from '@/types/avatar';
+import type { CatalogueAvatar } from '@/content/avatars';
+
+const CardLink = createLink(ButtonBase);
 
 type AvatarCardProps = {
-  avatar: AvatarType;
-  onClick: (name: AvatarType) => void;
-  name: string;
+  avatar: CatalogueAvatar;
+  onOpen?: (avatar: CatalogueAvatar) => void;
 };
 
-function AvatarCard({ avatar, name, onClick }: Readonly<AvatarCardProps>) {
+const opensNewTab = ({ metaKey, ctrlKey, shiftKey, altKey }: MouseEvent) =>
+  metaKey || ctrlKey || shiftKey || altKey;
+
+function AvatarCard({ avatar, onOpen }: Readonly<AvatarCardProps>) {
+  const handleClick = (event: MouseEvent) => {
+    if (!onOpen || opensNewTab(event)) return;
+    event.preventDefault();
+    onOpen(avatar);
+  };
+
   return (
-    <ButtonBase
-      onClick={() => onClick(avatar)}
-      onContextMenu={(e) => e.preventDefault()}
-      aria-label={`Open avatar ${avatar.name}`}
+    <CardLink
+      to="/avatars/$avatarSlug"
+      params={{ avatarSlug: avatar.slug }}
+      preload={onOpen ? false : undefined}
+      onClick={handleClick}
+      onContextMenu={(event) => event.preventDefault()}
       sx={(theme) => ({
         display: 'block',
         width: '100%',
@@ -31,8 +44,8 @@ function AvatarCard({ avatar, name, onClick }: Readonly<AvatarCardProps>) {
         },
       })}
     >
-      <AvatarImage src={avatar.imageUrl} alt={name} />
-    </ButtonBase>
+      <AvatarImage src={avatar.imageUrl} alt={avatar.title} />
+    </CardLink>
   );
 }
 

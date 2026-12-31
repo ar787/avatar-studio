@@ -1,31 +1,21 @@
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-import { Provider } from 'react-redux';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import { hydrate } from '@tanstack/react-router/ssr/client';
 
-import { ThemeProvider } from '@ui/theme/ThemeProvider';
-import { store } from '@/store';
-import NotificationList from '@/components/Notification/NotificationList';
-import App from './App';
+import AppRoot from './AppRoot';
+import { createQueryClient } from './queryClient';
+import { createAppRouter } from './router';
 
 import '@fontsource-variable/inter/index.css';
 import './index.css';
 
-const queryClient = new QueryClient({
-  defaultOptions: { queries: { staleTime: 5 * 60 * 1000 } },
-});
+const queryClient = createQueryClient();
+const router = createAppRouter(queryClient);
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <QueryClientProvider client={queryClient}>
-      <Provider store={store}>
-        <ThemeProvider>
-          <App />
-          <NotificationList />
-        </ThemeProvider>
-      </Provider>
-      <ReactQueryDevtools initialIsOpen={false} />
-    </QueryClientProvider>
-  </StrictMode>,
-);
+const root = document.getElementById('root')!;
+const app = <AppRoot queryClient={queryClient} router={router} />;
+
+if (window.$_TSR) {
+  hydrate(router).then(() => hydrateRoot(root, app));
+} else {
+  createRoot(root).render(app);
+}

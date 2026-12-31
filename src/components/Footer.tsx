@@ -1,6 +1,8 @@
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 
+import AppLink from '@ui/components/Link';
+
 const links = [
   { href: '/terms#prices', label: 'Prices' },
   { href: '/terms', label: 'Terms' },
@@ -21,6 +23,15 @@ export default function Footer() {
         pb: { xs: 'calc(96px + env(safe-area-inset-bottom))', md: 4 },
       }}
     >
+      <AppLink
+        to="/guides"
+        variant="caption"
+        color="text.secondary"
+        underline="hover"
+        sx={{ p: 1 }}
+      >
+        Guides
+      </AppLink>
       {links.map(({ href, label }) => (
         <Link
           key={href}

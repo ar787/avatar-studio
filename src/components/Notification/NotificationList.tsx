@@ -1,5 +1,6 @@
-import { useCallback, useMemo } from 'react';
+import { useCallback } from 'react';
 import { createPortal } from 'react-dom';
+import { useHydrated } from '@tanstack/react-router';
 
 import type { Notification } from '../../types/notification';
 import NotificationItem from './NotificationItem';
@@ -9,10 +10,9 @@ import { selectNotifications } from '@/store/notification/notificationSelectors'
 import { removeNotification } from '@/store/notification/notificationSlice';
 
 export default function NotificationItemList() {
-  const notificationRootId = useMemo(
-    () => document.getElementById('notifications-root'),
-    [],
-  );
+  const notificationRoot = useHydrated()
+    ? document.getElementById('notifications-root')
+    : null;
   const dispatch = useAppDispatch();
   const notifications = useAppSelector(selectNotifications);
 
@@ -23,7 +23,7 @@ export default function NotificationItemList() {
     [dispatch],
   );
 
-  if (notificationRootId === null) return null;
+  if (notificationRoot === null) return null;
 
   return createPortal(
     <>
@@ -35,6 +35,6 @@ export default function NotificationItemList() {
         />
       ))}
     </>,
-    notificationRootId,
+    notificationRoot,
   );
 }
