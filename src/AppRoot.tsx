@@ -5,6 +5,7 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 
 import { ThemeProvider } from '@ui/theme/ThemeProvider';
 import { store } from '@/store';
+import DownloadAdProvider from '@/components/DownloadAd';
 import NotificationList from '@/components/Notification/NotificationList';
 import type { AppRouter } from '@/router';
 import App from './App';
@@ -25,7 +26,9 @@ export default function AppRoot({
       <QueryClientProvider client={queryClient}>
         <Provider store={store} serverState={initialState}>
           <ThemeProvider>
-            <App router={router} />
+            <DownloadAdProvider>
+              <App router={router} />
+            </DownloadAdProvider>
             <NotificationList />
           </ThemeProvider>
         </Provider>

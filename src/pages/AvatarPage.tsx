@@ -33,6 +33,7 @@ export default function AvatarPage() {
   const navigate = useNavigate();
   const notify = useNotification();
   const { handleDownload, loading } = useFileDownload({
+    imageUrl,
     onDownload: () => downloadPublicFile(imageUrl),
     onSuccess: () => trackReadyMadeAvatarDownload(name),
     onError: () => {

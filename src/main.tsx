@@ -1,12 +1,15 @@
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { hydrate } from '@tanstack/react-router/ssr/client';
 
+import { startRewardedAds } from '@/services/rewardedAds';
 import AppRoot from './AppRoot';
 import { createQueryClient } from './queryClient';
 import { createAppRouter } from './router';
 
 import '@fontsource-variable/inter/index.css';
 import './index.css';
+
+startRewardedAds();
 
 const queryClient = createQueryClient();
 const router = createAppRouter(queryClient);

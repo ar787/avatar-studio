@@ -38,6 +38,7 @@
     "@playwright/test": "^1.63.0",
     "@tanstack/react-query-devtools": "^5.100.14",
     "@tanstack/router-plugin": "^1.162.9",
+    "@types/google-publisher-tag": "^1.20261214.0",
     "@types/node": "^24.10.1",
     "@types/react": "^19.2.5",
     "@types/react-dom": "^19.2.3",
