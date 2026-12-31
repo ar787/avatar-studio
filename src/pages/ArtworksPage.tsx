@@ -1,19 +1,21 @@
-import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
-import Typography from '@mui/material/Typography';
 
-import ArtworkCard from '@/components/Artworks/ArtworkCard';
+import ArtworkCards from '@/components/Artworks/ArtworkCards';
 import CreateArtworkCard from '@/components/Artworks/CreateArtworkCard';
 import OwnArtworksRow from '@/components/Artworks/OwnArtworksRow';
 import EmptyState from '@/components/EmptyState';
 import LoadErrorState from '@/components/LoadErrorState';
 import LoadingIndicator from '@/components/LoadingIndicator';
 import { PageHeader } from '@/components/PageHeader';
+import Questions from '@/components/Questions';
+import Section from '@/components/Section';
+import { ARTWORK_QUESTIONS } from '@/content/facts';
 import {
   useArtworks,
   useArtworkSettings,
   useOwnArtworks,
 } from '@/hooks/queries/artworks';
+import Link from '@ui/components/Link';
 import { ArtworksIcon } from '@ui/icons';
 
 export default function ArtworksPage() {
@@ -24,7 +26,7 @@ export default function ArtworksPage() {
     <>
       <PageHeader
         title="Steam artworks"
-        subtitle="For your profile showcase, from Steam level 10"
+        subtitle="Free animated artworks for your profile showcase, from Steam level 10"
       />
       <Stack spacing={3.5}>
         {settings?.isCreateAvailable !== false && (
@@ -32,6 +34,16 @@ export default function ArtworksPage() {
         )}
         {ownArtworks.length > 0 && <OwnArtworksRow artworks={ownArtworks} />}
         <Explore />
+        <div>
+          <Questions questions={ARTWORK_QUESTIONS} />
+          <Link
+            to="/guides/$guideSlug"
+            params={{ guideSlug: 'steam-artwork' }}
+            sx={{ display: 'inline-block', mt: 1.5 }}
+          >
+            Read the full guide for Steam artwork
+          </Link>
+        </div>
       </Stack>
     </>
   );
@@ -41,11 +53,7 @@ function Explore() {
   const { artworks, isLoading, error, refetch } = useArtworks();
 
   return (
-    <section>
-      <Typography variant="h3" component="h2" sx={{ mb: 1.25 }}>
-        Explore
-      </Typography>
-
+    <Section title="Explore">
       {isLoading && <LoadingIndicator />}
 
       {error && (
@@ -63,22 +71,7 @@ function Explore() {
         />
       )}
 
-      <Box
-        sx={{
-          display: 'grid',
-          gridTemplateColumns: {
-            xs: 'repeat(2, minmax(0, 1fr))',
-            sm: 'repeat(3, minmax(0, 1fr))',
-            md: 'repeat(5, minmax(0, 1fr))',
-          },
-          columnGap: { xs: 1, md: 1.5 },
-          rowGap: 1.5,
-        }}
-      >
-        {artworks.map((artwork) => (
-          <ArtworkCard key={artwork.id} artwork={artwork} />
-        ))}
-      </Box>
-    </section>
+      <ArtworkCards artworks={artworks} />
+    </Section>
   );
 }

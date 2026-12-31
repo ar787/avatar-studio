@@ -5,7 +5,7 @@ import {
   getFirestore,
 } from 'firebase/firestore/lite';
 import { connectStorageEmulator, getStorage } from 'firebase/storage';
-import { getAnalytics } from 'firebase/analytics';
+import { getAnalytics, type Analytics } from 'firebase/analytics';
 import {
   connectAuthEmulator,
   getAuth,
@@ -34,7 +34,9 @@ const google = new GoogleAuthProvider();
 export const db = getFirestore(app);
 export const storage = getStorage(app);
 export const auth = getAuth();
-export const analytics = getAnalytics(app);
+export const analytics = import.meta.env.SSR
+  ? ({ app } satisfies Analytics)
+  : getAnalytics(app);
 export const providers = {
   google,
 };

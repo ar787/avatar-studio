@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 
-import { expect, test } from './fixtures';
-import { USER } from './testServer';
+import { expect, test, visit } from './fixtures';
+import { READY_MADE_AVATAR, USER } from './testServer';
 
 const eventsOf = (page: Page) =>
   page.evaluate(() => {
@@ -20,14 +20,16 @@ const expectEvents = (page: Page, events: [string, object][]) =>
   expect.poll(() => eventsOf(page)).toEqual(events);
 
 test('a new account sends one sign-up event', async ({ page }) => {
-  await page.goto('/sign-up');
+  await visit(page, '/sign-up');
   await page.getByPlaceholder('Email Address').fill(USER.email);
   await page
     .getByPlaceholder('Password *', { exact: true })
     .fill(USER.password);
   await page.getByPlaceholder('Confirm password').fill(USER.password);
   await page.getByRole('button', { name: 'Sign Up', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Avatars' })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'AI avatar maker and free avatars' }),
+  ).toBeVisible();
 
   await expectEvents(page, [['sign_up', { method: 'password' }]]);
 });
@@ -71,7 +73,7 @@ test('a download from the library is counted', async ({
   isMobile,
 }) => {
   await signIn();
-  await page.goto('/avatar-generation');
+  await visit(page, '/avatar-generation');
   const avatar = page.getByRole('button', { name: 'Open avatar' });
   await (isMobile ? avatar.click() : avatar.hover());
   await page.getByRole('button', { name: 'Download avatar' }).click();
@@ -84,8 +86,8 @@ test('a watched ad is counted before the download', async ({
   server,
 }) => {
   server.ads = 'ready';
-  await page.goto('/');
-  await page.getByRole('button', { name: 'Open avatar avatar1' }).click();
+  await visit(page, '/');
+  await page.getByRole('link', { name: READY_MADE_AVATAR }).click();
   await page.getByRole('button', { name: 'Download avatar' }).click();
   await page.getByRole('button', { name: 'Watch ad' }).click();
   const ad = page.frameLocator('[title="Advertisement"]');
@@ -100,7 +102,7 @@ test('a watched ad is counted before the download', async ({
 
 test('a new artwork sends its style', async ({ page, signIn }) => {
   await signIn();
-  await page.goto('/artworks/new');
+  await visit(page, '/artworks/new');
   await page
     .getByRole('textbox', { name: 'Describe it' })
     .fill('A dragon asleep on gold');
@@ -128,8 +130,8 @@ test('a refused description sends no event', async ({
 });
 
 test('a download of a ready-made avatar sends its name', async ({ page }) => {
-  await page.goto('/');
-  await page.getByRole('button', { name: 'Open avatar avatar1' }).click();
+  await visit(page, '/');
+  await page.getByRole('link', { name: READY_MADE_AVATAR }).click();
   await page.getByRole('button', { name: 'Download avatar' }).click();
 
   await expectEvents(page, [
@@ -138,7 +140,7 @@ test('a download of a ready-made avatar sends its name', async ({ page }) => {
 });
 
 test('a download of a ready-made artwork sends its name', async ({ page }) => {
-  await page.goto('/artworks/horned-knight');
+  await visit(page, '/artworks/horned-knight');
   await page.getByRole('button', { name: 'Download both files' }).click();
 
   await expectEvents(page, [

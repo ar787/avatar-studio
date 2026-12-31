@@ -5,6 +5,7 @@ import Typography from '@mui/material/Typography';
 type EmptyStateProps = {
   icon: ReactNode;
   title: string;
+  titleComponent?: 'h1' | 'p';
   description: string;
   action?: ReactNode;
 };
@@ -12,6 +13,7 @@ type EmptyStateProps = {
 export default function EmptyState({
   icon,
   title,
+  titleComponent = 'p',
   description,
   action,
 }: Readonly<EmptyStateProps>) {
@@ -23,7 +25,7 @@ export default function EmptyState({
       sx={{ minHeight: 280, textAlign: 'center' }}
     >
       {icon}
-      <Typography variant="subtitle1" component="p">
+      <Typography variant="subtitle1" component={titleComponent}>
         {title}
       </Typography>
       <Typography

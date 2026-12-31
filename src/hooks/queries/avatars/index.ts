@@ -1,4 +1,4 @@
-export { useAvatars } from './useAvatars';
+export { avatarsQuery, useAvatars } from './useAvatars';
 export { useGeneratedAvatars } from './useGeneratedAvatars';
 export {
   useGenerateAvatar,

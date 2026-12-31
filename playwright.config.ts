@@ -20,7 +20,12 @@ export default defineConfig({
     { name: 'iphone', use: devices['iPhone 15'] },
   ],
   webServer: {
-    command: `npx vite build --outDir ${OUT_DIR} && npx vite preview --outDir ${OUT_DIR} --port ${PORT} --strictPort`,
+    command: [
+      `npx vite build --outDir ${OUT_DIR}`,
+      'npx vite build --ssr src/prerender/index.ts --outDir dist-ssr',
+      `node --import ./e2e/testCatalogue.ts scripts/prerender.js ${OUT_DIR}`,
+      `npx vite preview --outDir ${OUT_DIR} --port ${PORT} --strictPort`,
+    ].join(' && '),
     port: PORT,
     reuseExistingServer: false,
     timeout: 180_000,

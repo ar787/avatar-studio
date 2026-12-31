@@ -1,39 +1,44 @@
-import { useParams } from '@tanstack/react-router';
+import { useLoaderData } from '@tanstack/react-router';
+import Stack from '@mui/material/Stack';
 
+import ArtworkCards from '@/components/Artworks/ArtworkCards';
 import ArtworkDetails from '@/components/Artworks/ArtworkDetails';
-import ArtworkGone from '@/components/Artworks/ArtworkGone';
-import LoadErrorState from '@/components/LoadErrorState';
-import LoadingIndicator from '@/components/LoadingIndicator';
 import { PageHeader } from '@/components/PageHeader';
-import { useArtworks } from '@/hooks/queries/artworks';
+import Section from '@/components/Section';
+import Link from '@ui/components/Link';
 
 export default function ArtworkPage() {
-  const { artworkId } = useParams({ from: '/_layout/artworks/$artworkId' });
-  const { artworks, isLoading, error, refetch } = useArtworks();
-  const artwork = artworks.find(({ id }) => id === artworkId);
+  const { artwork, description, related } = useLoaderData({
+    from: '/_layout/artworks/$artworkId',
+  });
 
   return (
     <>
-      <PageHeader title={artwork?.name ?? 'Artwork'} backTo="/artworks" />
-
-      {isLoading && <LoadingIndicator />}
-
-      {error && (
-        <LoadErrorState
-          title="Can't load the artwork"
-          onRetry={() => refetch()}
-        />
-      )}
-
-      {!isLoading && !error && !artwork && <ArtworkGone />}
-
-      {artwork && (
-        <ArtworkDetails
-          media={artwork}
-          name={artwork.name}
-          fileName={artwork.id}
-        />
-      )}
+      <PageHeader
+        title={artwork.name}
+        subtitle={description}
+        backTo="/artworks"
+      />
+      <Stack spacing={4}>
+        <div>
+          <ArtworkDetails
+            key={artwork.id}
+            media={artwork}
+            name={artwork.name}
+            fileName={artwork.id}
+          >
+            <Link
+              to="/guides/$guideSlug"
+              params={{ guideSlug: 'steam-artwork' }}
+            >
+              Read the full guide for Steam artwork
+            </Link>
+          </ArtworkDetails>
+        </div>
+        <Section title="More artworks">
+          <ArtworkCards artworks={related} />
+        </Section>
+      </Stack>
     </>
   );
 }

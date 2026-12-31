@@ -5,6 +5,8 @@ import WarningIcon from '@mui/icons-material/WarningAmberRounded';
 
 import TextField from '@ui/components/TextField';
 
+const MIN_ROWS = 3;
+
 type DescriptionFieldProps = {
   label: string;
   placeholder: string;
@@ -34,10 +36,15 @@ export default function DescriptionField({
           error={isTooLong || blockedMessage !== undefined}
           fullWidth
           multiline
-          minRows={3}
+          minRows={MIN_ROWS}
           maxRows={8}
           slotProps={{ htmlInput: { 'aria-label': label } }}
-          sx={{ '& .MuiInputBase-multiline': { pb: '30px' } }}
+          sx={{
+            '& .MuiInputBase-multiline': { pb: '30px' },
+            '& textarea:not([aria-hidden])': {
+              minHeight: `calc(${MIN_ROWS} * 1.4375em)`,
+            },
+          }}
         />
         <Typography
           variant="caption"
