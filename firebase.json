@@ -2,6 +2,15 @@
   "hosting": {
     "public": "dist",
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "redirects": [
+      {
+        "source": "/avatars",
+        "destination": "/",
+        "type": 301
+      }
+    ],
     "rewrites": [
       {
         "source": "/api/**",
@@ -11,24 +20,8 @@
         }
       },
       {
-        "source": "/privacy",
-        "destination": "/privacy.html"
-      },
-      {
-        "source": "/terms",
-        "destination": "/terms.html"
-      },
-      {
-        "source": "/refunds",
-        "destination": "/refunds.html"
-      },
-      {
-        "source": "/support",
-        "destination": "/support.html"
-      },
-      {
-        "source": "!/assets/**",
-        "destination": "/index.html"
+        "regex": "^/(sign-in|sign-up|settings|credits|avatar-generation|albums(/.+)?|artworks/library/.+)$",
+        "destination": "/app.html"
       }
     ],
     "headers": [
@@ -38,6 +31,15 @@
           {
             "key": "Cache-Control",
             "value": "no-cache"
+          }
+        ]
+      },
+      {
+        "regex": "^/(app|404|sign-in|sign-up|settings|credits|avatar-generation|albums(/.+)?|artworks/library/.+)$",
+        "headers": [
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex"
           }
         ]
       }

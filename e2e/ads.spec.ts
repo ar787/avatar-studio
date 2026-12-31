@@ -1,6 +1,7 @@
 import type { Page } from '@playwright/test';
 
-import { expect, test } from './fixtures';
+import { expect, test, visit } from './fixtures';
+import { READY_MADE_AVATAR } from './testServer';
 
 const adOffer = (page: Page) =>
   page.getByRole('dialog', { name: 'Watch an ad to download' });
@@ -8,8 +9,8 @@ const adOffer = (page: Page) =>
 const ad = (page: Page) => page.frameLocator('[title="Advertisement"]');
 
 const openAvatar = async (page: Page) => {
-  await page.goto('/');
-  await page.getByRole('button', { name: 'Open avatar avatar1' }).click();
+  await visit(page, '/');
+  await page.getByRole('link', { name: READY_MADE_AVATAR }).click();
 };
 
 const downloadAvatar = (page: Page) =>
@@ -52,7 +53,7 @@ test.describe('When there is an ad', () => {
 
   test('one ad is for both files of an artwork', async ({ page }) => {
     const downloads = countDownloads(page);
-    await page.goto('/artworks/horned-knight');
+    await visit(page, '/artworks/horned-knight');
 
     await page.getByRole('button', { name: 'Download both files' }).click();
     await watchAd(page);
@@ -64,7 +65,7 @@ test.describe('When there is an ad', () => {
 
   test('each showcase of an artwork has its own ad', async ({ page }) => {
     const downloads = countDownloads(page);
-    await page.goto('/artworks/horned-knight');
+    await visit(page, '/artworks/horned-knight');
     await page.getByRole('button', { name: 'Download main piece' }).click();
     await watchAd(page);
     await page.getByRole('button', { name: 'Download side piece' }).click();
@@ -156,6 +157,17 @@ test.describe('When there is an ad', () => {
   });
 });
 
+test('an avatar page also offers the ad', async ({ page, server }) => {
+  server.ads = 'ready';
+  const downloads = countDownloads(page);
+  await visit(page, '/avatars/old-circus-clown-with-a-ruffled-collar');
+
+  await page.getByRole('button', { name: 'Download', exact: true }).click();
+  await watchAd(page);
+
+  await expect.poll(() => downloads.length).toBe(1);
+});
+
 test.describe('When there is no ad', () => {
   test('the avatar is saved at once', async ({ page, server }) => {
     server.ads = 'empty';
@@ -187,7 +199,7 @@ test.describe('When there is no ad', () => {
 });
 
 test('a visitor in Europe can change the ad consent', async ({ page }) => {
-  await page.goto('/');
+  await visit(page, '/');
   const link = page.getByRole('button', {
     name: 'Privacy and cookie settings',
   });

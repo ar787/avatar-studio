@@ -2,6 +2,7 @@ import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
 
 import { useAdConsent } from '@hooks/useAdConsent';
+import AppLink from '@ui/components/Link';
 
 const links = [
   { href: '/terms#prices', label: 'Prices' },
@@ -32,6 +33,9 @@ export default function Footer() {
         pb: { xs: 'calc(96px + env(safe-area-inset-bottom))', md: 4 },
       }}
     >
+      <AppLink to="/guides" {...linkStyle}>
+        Guides
+      </AppLink>
       {links.map(({ href, label }) => (
         <Link key={href} href={href} {...linkStyle}>
           {label}

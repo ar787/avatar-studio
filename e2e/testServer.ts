@@ -1,7 +1,7 @@
 import { setTimeout as wait } from 'node:timers/promises';
 import type { BrowserContext, Route } from '@playwright/test';
 
-import { answerAdScript, type AdService } from './testAds';
+import { answerAdScript, type AdService } from './testAds.ts';
 
 const STORAGE_URL =
   'https://firebasestorage.googleapis.com/v0/b/test-bucket/o/';
@@ -33,7 +33,14 @@ const storageFiles: Record<string, { body: Buffer; contentType: string }> = {
   'featured.gif': { body: FILES.featuredPiece, contentType: 'image/gif' },
 };
 
+export const READY_MADE_AVATAR = 'Old circus clown with a ruffled collar';
+
 export const USER = { email: 'player@example.com', password: 'secret1' };
+
+const readyMadeAvatar = {
+  name: 'avatar1',
+  imageUrl: storageUrl('avatar1.jpeg'),
+};
 
 const ownAvatar = {
   id: 'own-avatar',
@@ -78,7 +85,7 @@ const ownArtwork = {
 };
 
 const API_ANSWERS: Record<string, unknown> = {
-  'GET /avatars': [{ name: 'avatar1', imageUrl: storageUrl('avatar1.jpeg') }],
+  'GET /avatars': [readyMadeAvatar],
   'GET /avatars/library': [ownAvatar],
   'GET /albums': [album],
   'GET /albums/album-1': {
@@ -135,17 +142,25 @@ const firestoreFields = (data: object) =>
 
 const TIME = '2026-12-28T00:00:00Z';
 
-const ARTWORK_LIST = [
-  {
+const DOCUMENTS: Record<string, Record<string, object>> = {
+  avatars: { avatar1: readyMadeAvatar },
+  artworks: {
+    'horned-knight': { name: 'Horned Knight', position: 1, ...media },
+  },
+};
+
+export const answerQuery = (body: string) => {
+  const [{ collectionId }] = JSON.parse(body).structuredQuery.from;
+  return Object.entries(DOCUMENTS[collectionId]).map(([id, data]) => ({
     readTime: TIME,
     document: {
       createTime: TIME,
       updateTime: TIME,
-      name: 'projects/test-project/databases/(default)/documents/artworks/horned-knight',
-      fields: firestoreFields({ name: 'Horned Knight', position: 1, ...media }),
+      name: `projects/test-project/databases/(default)/documents/${collectionId}/${id}`,
+      fields: firestoreFields(data),
     },
-  },
-];
+  }));
+};
 
 const base64Url = (data: object) =>
   Buffer.from(JSON.stringify(data)).toString('base64url');
@@ -179,7 +194,7 @@ export class TestServer {
       this.answerStorage(route),
     );
     await context.route('**/documents:runQuery', (route) =>
-      this.answerJson(route, ARTWORK_LIST),
+      this.answerJson(route, answerQuery(route.request().postData() ?? '')),
     );
     await context.route(/accounts:(signInWithPassword|signUp)/, (route) =>
       this.answerJson(route, {

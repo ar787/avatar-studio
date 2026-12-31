@@ -2,9 +2,7 @@ import { useEffect, useMemo } from 'react';
 import { RouterProvider } from '@tanstack/react-router';
 
 import { useAuth, useNotification } from '@hooks';
-import router from '@/router';
-
-import './index.css';
+import type { AppRouter } from '@/router';
 import { initAuthListener } from '@/store/initAuthListener';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import {
@@ -12,7 +10,11 @@ import {
   selectIsInitialLoading,
 } from '@/store/auth/authSelectors';
 
-export default function App() {
+type AppProps = {
+  router: AppRouter;
+};
+
+export default function App({ router }: Readonly<AppProps>) {
   const auth = useAuth();
   const notification = useNotification();
   const dispatch = useAppDispatch();
@@ -27,8 +29,10 @@ export default function App() {
   }, [dispatch]);
 
   useEffect(() => {
-    router.invalidate();
-  }, [user, isInitialLoading]);
+    router.invalidate({
+      filter: ({ loaderData }) => loaderData === undefined,
+    });
+  }, [router, user, isInitialLoading]);
 
   return <RouterProvider router={router} context={context} />;
 }

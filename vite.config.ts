@@ -3,8 +3,10 @@ import react from '@vitejs/plugin-react';
 import { tanstackRouter } from '@tanstack/router-plugin/vite';
 import path from 'node:path';
 
+import { hostingPreview } from './hostingPreview';
+
 // https://vite.dev/config/
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, isSsrBuild }) => {
   const env = loadEnv(mode, process.cwd(), '');
   return {
     server: {
@@ -25,13 +27,16 @@ export default defineConfig(({ mode }) => {
         autoCodeSplitting: true,
       }),
       react(),
+      hostingPreview(),
     ],
     build: {
+      copyPublicDir: !isSsrBuild,
       rollupOptions: {
         output: {
           manualChunks(id) {
             if (id.includes('@revenuecat')) return 'purchases';
             if (id.includes('firebase')) return 'firebase';
+            if (id.includes('/fabric/')) return 'fabric';
             if (id.includes('@mui') || id.includes('@emotion')) return 'mui';
             if (id.includes('@tanstack')) return 'tanstack';
             if (id.includes('@reduxjs') || id.includes('react-redux'))
